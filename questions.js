@@ -1063,7 +1063,7 @@ window.CPG_QUESTIONS = [
     pdfAnswer: "B", confirmedAnswer: "B", policyUpdated: false,
     reason: "Confirmed in July 2023 CPG Section 6.2.13 (p. 124): 'Credit Documentation shall on a monthly basis prepare a report on deferrals and the status clearly identifying defaults for circulation to Executive Management...'"
   }
-  ];
+  ],
   // ================= BATCH 2: SECTIONS 5 & 6 (Q101 - Q207) =================
 window.CPG_QUESTIONS.push(
   // ================= SECTION 5: EXPOSURE QUALITY, DELINQUENCY & RECOVERY =================
