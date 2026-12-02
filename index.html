@@ -54,10 +54,16 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html { scroll-behavior: smooth; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
 
     body {
-      margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background: var(--bg);
       color: var(--text);
@@ -70,41 +76,46 @@
       position: sticky;
       top: 0;
       z-index: 30;
+      width: 100%;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 0.7rem 1rem;
+      padding: 0.65rem 0.9rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.6rem;
+      gap: 0.5rem;
       box-shadow: var(--shadow);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.55rem;
       min-width: 0;
+      flex: 1;
     }
 
     .brand-badge {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       flex-shrink: 0;
-      border-radius: 10px;
+      border-radius: 9px;
       background: linear-gradient(135deg, var(--primary), var(--accent));
       color: #fff;
       font-weight: 800;
       display: grid;
       place-items: center;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
     }
 
-    .brand-text { min-width: 0; }
+    .brand-text {
+      min-width: 0;
+      flex: 1;
+    }
 
     .brand h1 {
       margin: 0;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
@@ -123,7 +134,7 @@
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.4rem;
       flex-shrink: 0;
     }
 
@@ -154,40 +165,49 @@
 
     /* Layout */
     .layout {
+      width: 100%;
       max-width: 1360px;
       margin: 0 auto;
       padding: 0.9rem;
       display: grid;
-      grid-template-columns: 300px 1fr;
+      grid-template-columns: 300px minmax(0, 1fr);
       gap: 1rem;
+    }
+
+    .sidebar, main {
+      min-width: 0;
+      width: 100%;
     }
 
     .sidebar {
       display: flex;
       flex-direction: column;
-      gap: 0.9rem;
+      gap: 0.85rem;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 0.95rem;
+      padding: 0.9rem;
       box-shadow: var(--shadow);
+      min-width: 0;
+      width: 100%;
     }
 
     /* Stats */
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.55rem;
-      margin-top: 0.65rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+      margin-top: 0.6rem;
     }
 
     .stat-box {
       background: var(--surface-2);
       border-radius: 10px;
       padding: 0.55rem 0.65rem;
+      min-width: 0;
     }
 
     .stat-val {
@@ -207,7 +227,7 @@
       border-radius: 999px;
       background: var(--surface-2);
       overflow: hidden;
-      margin-top: 0.6rem;
+      margin-top: 0.55rem;
     }
 
     .progress-bar-fill {
@@ -242,6 +262,11 @@
       font-weight: 600;
     }
 
+    .section-btn span:first-child {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
     .section-btn:hover { background: var(--surface-2); }
     .section-btn.active {
       background: var(--surface-2);
@@ -249,26 +274,32 @@
       color: var(--primary);
     }
 
-    /* Mobile Section Strip (hidden on desktop) */
-    .mobile-sections-card { display: none; }
+    /* Mobile Section Picker (hidden on desktop) */
+    .mobile-sections-card {
+      display: none;
+      min-width: 0;
+      width: 100%;
+    }
 
     .mobile-pills {
       display: flex;
       gap: 0.45rem;
+      width: 100%;
+      max-width: 100%;
       overflow-x: auto;
-      padding: 0.35rem 0 0.15rem;
+      padding: 0.45rem 0 0.15rem;
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
     }
     .mobile-pills::-webkit-scrollbar { display: none; }
 
     .m-pill {
-      flex-shrink: 0;
+      flex: 0 0 auto;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
       border-radius: 999px;
-      padding: 0.42rem 0.8rem;
+      padding: 0.42rem 0.78rem;
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
@@ -283,11 +314,18 @@
 
     .pill {
       font-size: 0.72rem;
-      padding: 0.15rem 0.5rem;
+      padding: 0.18rem 0.55rem;
       border-radius: 999px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text-muted);
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .pill-count {
+      flex-shrink: 0;
       white-space: nowrap;
     }
 
@@ -301,13 +339,16 @@
     /* Controls */
     .controls-bar {
       display: grid;
-      grid-template-columns: 1fr auto auto;
+      grid-template-columns: minmax(0, 1fr) auto auto;
       gap: 0.55rem;
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.8rem;
+      width: 100%;
     }
 
     .search-input, .select-input {
       width: 100%;
+      max-width: 100%;
+      min-width: 0;
       min-height: 44px;
       padding: 0.55rem 0.8rem;
       border-radius: 10px;
@@ -318,7 +359,7 @@
     }
 
     .section-header {
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.75rem;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -328,7 +369,8 @@
 
     .section-header h2 {
       margin: 0;
-      font-size: 1.12rem;
+      font-size: 1.08rem;
+      overflow-wrap: anywhere;
     }
 
     /* Question Cards */
@@ -336,14 +378,17 @@
       display: flex;
       flex-direction: column;
       gap: 0.85rem;
+      width: 100%;
     }
 
     .q-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 1rem;
+      padding: 0.95rem;
       box-shadow: var(--shadow);
+      width: 100%;
+      min-width: 0;
     }
 
     .q-top {
@@ -359,6 +404,8 @@
       flex-wrap: wrap;
       gap: 0.35rem;
       align-items: center;
+      min-width: 0;
+      flex: 1;
     }
 
     .q-num {
@@ -368,18 +415,22 @@
       font-size: 0.76rem;
       padding: 0.2rem 0.55rem;
       border-radius: 7px;
+      flex-shrink: 0;
     }
 
     .q-text {
       font-size: 0.98rem;
       font-weight: 600;
       margin: 0 0 0.8rem 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .options-list {
       display: flex;
       flex-direction: column;
       gap: 0.5rem;
+      width: 100%;
     }
 
     .opt-btn {
@@ -402,7 +453,13 @@
 
     .opt-btn:active { transform: scale(0.99); }
     .opt-btn:hover { border-color: var(--primary); }
-    .opt-key { font-weight: 800; min-width: 20px; }
+    .opt-key { font-weight: 800; min-width: 20px; flex-shrink: 0; }
+    .opt-val {
+      min-width: 0;
+      flex: 1;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
 
     .opt-btn.selected-correct, .opt-btn.reveal-correct {
       background: var(--success-bg);
@@ -426,11 +483,13 @@
 
     .reason-box {
       margin-top: 0.85rem;
-      padding: 0.85rem 0.95rem;
+      padding: 0.85rem 0.9rem;
       border-radius: 10px;
       border-left: 4px solid var(--primary);
       background: var(--surface-2);
       font-size: 0.88rem;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .reason-box.correct { border-left-color: var(--success-border); }
@@ -448,6 +507,7 @@
     .notes-wrap {
       display: none;
       margin-top: 0.7rem;
+      width: 100%;
     }
     .notes-wrap.open { display: block; }
 
@@ -483,7 +543,10 @@
     }
 
     .load-more-wrap {
-      text-align: center;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
       margin-top: 1rem;
     }
 
@@ -508,7 +571,7 @@
     .top-fab {
       position: fixed;
       bottom: 18px;
-      right: 16px;
+      right: 14px;
       width: 44px;
       height: 44px;
       border-radius: 50%;
@@ -534,22 +597,22 @@
     /* Mobile Responsive Overrides */
     @media (max-width: 960px) {
       .layout {
-        grid-template-columns: 1fr;
-        padding: 0.7rem;
-        gap: 0.75rem;
+        grid-template-columns: minmax(0, 1fr);
+        padding: 0.65rem;
+        gap: 0.7rem;
       }
 
       .desktop-sections-card { display: none; }
       .mobile-sections-card { display: block; }
 
       .stats-grid {
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(4, minmax(0, 1fr));
       }
 
       .stat-val { font-size: 0.95rem; }
 
       .controls-bar {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .brand p { display: none; }
@@ -558,10 +621,10 @@
 
     @media (max-width: 480px) {
       .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
       .q-card { padding: 0.85rem; }
-      .topbar { padding: 0.6rem 0.75rem; }
+      .topbar { padding: 0.55rem 0.7rem; }
     }
   </style>
 </head>
@@ -585,7 +648,7 @@
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <strong>Your Progress</strong>
-          <span class="pill" id="progressPercent">0%</span>
+          <span class="pill pill-count" id="progressPercent">0%</span>
         </div>
         <div class="progress-bar-wrap">
           <div class="progress-bar-fill" id="progressBar"></div>
@@ -640,7 +703,7 @@
 
       <div class="section-header">
         <h2 id="activeSectionTitle">All Sections</h2>
-        <span class="pill" id="visibleCountPill">0 questions</span>
+        <span class="pill pill-count" id="visibleCountPill">0 questions</span>
       </div>
 
       <div class="questions-stack" id="questionsContainer"></div>
@@ -756,28 +819,26 @@
       const sections = getSections();
       const totalAnswered = CPG_QUESTIONS.filter(q => state.answers[q.id]).length;
 
-      // Desktop list
       const list = document.getElementById("sectionList");
       let deskHtml = `
         <button class="section-btn ${activeSection === "all" ? "active" : ""}" data-section="all">
           <span>All Sections</span>
-          <span class="pill">${totalAnswered}/${CPG_QUESTIONS.length}</span>
+          <span class="pill pill-count">${totalAnswered}/${CPG_QUESTIONS.length}</span>
         </button>
       `;
 
-      // Mobile select & pills
       const mobileSelect = document.getElementById("mobileSectionSelect");
       let selectHtml = `<option value="all" ${activeSection === "all" ? "selected" : ""}>All Sections (${totalAnswered}/${CPG_QUESTIONS.length})</option>`;
       let pillsHtml = `<button class="m-pill ${activeSection === "all" ? "active" : ""}" data-section="all">All (${totalAnswered}/${CPG_QUESTIONS.length})</button>`;
 
       sections.forEach(([secName, items]) => {
         const done = items.filter(q => state.answers[q.id]).length;
-        const shortLabel = secName.length > 26 ? secName.slice(0, 26) + "…" : secName;
+        const shortLabel = secName.length > 22 ? secName.slice(0, 22) + "…" : secName;
 
         deskHtml += `
           <button class="section-btn ${activeSection === secName ? "active" : ""}" data-section="${escapeHtml(secName)}">
             <span>${escapeHtml(secName)}</span>
-            <span class="pill">${done}/${items.length}</span>
+            <span class="pill pill-count">${done}/${items.length}</span>
           </button>
         `;
         selectHtml += `<option value="${escapeHtml(secName)}" ${activeSection === secName ? "selected" : ""}>${escapeHtml(secName)} (${done}/${items.length})</option>`;
@@ -852,7 +913,7 @@
           return `
             <button class="${cls}" data-qid="${q.id}" data-opt="${key}">
               <span class="opt-key">${key}.</span>
-              <span>${escapeHtml(val)}</span>
+              <span class="opt-val">${escapeHtml(val)}</span>
             </button>
           `;
         }).join("");
@@ -915,12 +976,11 @@
         `;
       }).join("");
 
-      // Load more buttons
       if (filtered.length > visibleLimit) {
         const remaining = filtered.length - visibleLimit;
         loadMoreWrap.innerHTML = `
-          <button class="btn btn-primary" id="loadMoreBtn">Load 25 More (${remaining} remaining)</button>
-          <button class="btn" id="showAllBtn" style="margin-left:0.4rem;">Show All ${filtered.length}</button>
+          <button class="btn btn-primary" id="loadMoreBtn">Load 25 More (${remaining} left)</button>
+          <button class="btn" id="showAllBtn">Show All ${filtered.length}</button>
         `;
         document.getElementById("loadMoreBtn").addEventListener("click", () => {
           visibleLimit += PAGE_SIZE;
@@ -934,7 +994,6 @@
         loadMoreWrap.innerHTML = "";
       }
 
-      // Event bindings
       container.querySelectorAll("[data-opt]").forEach(btn => {
         btn.addEventListener("click", () => {
           const qid = btn.getAttribute("data-qid");
@@ -1007,7 +1066,6 @@
       });
     }
 
-    // Global Listeners
     document.getElementById("mobileSectionSelect").addEventListener("change", e => {
       selectSection(e.target.value, true);
     });
@@ -1058,7 +1116,6 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
-    // Init
     applyTheme(state.theme || "light");
     renderStats();
     renderSections();
