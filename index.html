@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Access Bank CPG Assessment Dashboard</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-2: #f0f3f9;
+      --text: #141c2b;
+      --text-muted: #5a657a;
+      --border: #dfe5f0;
+      --primary: #0f4c81;
+      --primary-hover: #0b3a63;
+      --accent: #ef7d00;
+      --success-bg: #e7f7ee;
+      --success-border: #1e9e5a;
+      --success-text: #11693a;
+      --danger-bg: #fdecec;
+      --danger-border: #dc3545;
+      --danger-text: #961b27;
+      --warn-bg: #fff5e5;
+      --warn-border: #f59e0b;
+      --warn-text: #92400e;
+      --shadow: 0 4px 16px rgba(15, 35, 65, 0.06);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface-2: #1f2630;
+      --text: #e6edf3;
+      --text-muted: #9aa6b8;
+      --border: #2d3643;
+      --primary: #4ea1ff;
+      --primary-hover: #73b6ff;
+      --accent: #ff9f2e;
+      --success-bg: rgba(30, 158, 90, 0.15);
+      --success-border: #2ec272;
+      --success-text: #7ee2ab;
+      --danger-bg: rgba(220, 53, 69, 0.16);
+      --danger-border: #f26371;
+      --danger-text: #ff9ea8;
+      --warn-bg: rgba(245, 158, 11, 0.15);
+      --warn-border: #fbbf24;
+      --warn-text: #fcd34d;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    /* Top Navbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 0.48rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-hover); color: #fff; }
+    .btn-danger { color: var(--danger-text); }
+    .btn-danger:hover { border-color: var(--danger-border); color: var(--danger-text); }
+
+    /* Layout */
+    .layout {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 1.25rem;
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    /* Sidebar */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 1.1rem;
+      box-shadow: var(--shadow);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+      margin-top: 0.75rem;
+    }
+
+    .stat-box {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 0.65rem 0.75rem;
+    }
+
+    .stat-val {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+      margin-top: 0.75rem;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.3s ease;
+    }
+
+    .section-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-top: 0.75rem;
+    }
+
+    .section-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text);
+      padding: 0.6rem 0.75rem;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.87rem;
+      font-weight: 600;
+    }
+
+    .section-btn:hover { background: var(--surface-2); }
+    .section-btn.active {
+      background: var(--surface-2);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .pill {
+      font-size: 0.72rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .pill-warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+      font-weight: 700;
+    }
+
+    /* Main Content */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 210px;
+      padding: 0.58rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    .select-input {
+      padding: 0.58rem 0.75rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.86rem;
+    }
+
+    .section-header {
+      margin-bottom: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+
+    .questions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .q-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .q-num {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 7px;
+    }
+
+    .q-text {
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin: 0 0 0.9rem 0;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.72rem 0.95rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      transition: all 0.15s ease;
+    }
+
+    .opt-btn:hover { border-color: var(--primary); }
+    .opt-key { font-weight: 800; min-width: 22px; }
+
+    .opt-btn.selected-correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+      font-weight: 600;
+    }
+
+    .opt-btn.selected-wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .opt-btn.reveal-correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+      font-weight: 600;
+    }
+
+    .q-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.85rem;
+    }
+
+    .reason-box {
+      margin-top: 0.9rem;
+      padding: 0.95rem 1rem;
+      border-radius: 10px;
+      border-left: 4px solid var(--primary);
+      background: var(--surface-2);
+      font-size: 0.9rem;
+    }
+
+    .reason-box.correct { border-left-color: var(--success-border); }
+    .reason-box.wrong { border-left-color: var(--danger-border); }
+
+    .reason-title {
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .notes-area {
+      width: 100%;
+      margin-top: 0.75rem;
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.84rem;
+      resize: vertical;
+      min-height: 54px;
+    }
+
+    .bookmark-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 0.28rem 0.6rem;
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+    .bookmark-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .save-toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: var(--primary);
+      color: #fff;
+      padding: 0.55rem 0.95rem;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 0.25s ease;
+      pointer-events: none;
+      z-index: 50;
+    }
+    .save-toast.show { opacity: 1; transform: translateY(0); }
+
+    .empty-state {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">CPG</div>
+      <div>
+        <h1>Access Bank CPG &amp; Portfolio Management Assessment</h1>
+        <p>Verified against July 2023 Credit Risk Management Policy Guide (ABP.CRM.1113.019)</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="themeToggleBtn" title="Toggle Dark / White Mode">🌙 Dark Mode</button>
+      <button class="btn" id="exportBtn" title="Download saved progress as JSON">⬇ Export Progress</button>
+      <label class="btn" style="margin:0;">
+        ⬆ Import Progress
+        <input type="file" id="importInput" accept="application/json" hidden />
+      </label>
+      <button class="btn btn-danger" id="resetBtn">↺ Reset</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong>Your Progress</strong>
+          <span class="pill" id="progressPercent">0%</span>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-val" id="statAnswered">0/0</div>
+            <div class="stat-label">Answered</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statAccuracy">0%</div>
+            <div class="stat-label">Accuracy</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statCorrect">0</div>
+            <div class="stat-label">Correct</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statBookmarks">0</div>
+            <div class="stat-label">Bookmarked</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <strong>Sections</strong>
+        <div class="section-list" id="sectionList"></div>
+      </div>
+    </aside>
+
+    <main>
+      <div class="controls-bar">
+        <input type="text" id="searchInput" class="search-input" placeholder="Search questions, keywords, or CPG sections..." />
+        <select id="statusFilter" class="select-input">
+          <option value="all">All Questions</option>
+          <option value="unanswered">Unanswered Only</option>
+          <option value="correct">Correct Only</option>
+          <option value="wrong">Wrong Only</option>
+          <option value="bookmarked">Bookmarked Only</option>
+          <option value="updated">2023 CPG Policy Updated</option>
+        </select>
+        <button class="btn btn-primary" id="revealSectionBtn">Show All Reasons in View</button>
+      </div>
+
+      <div class="section-header">
+        <h2 id="activeSectionTitle">All Sections</h2>
+        <span class="pill" id="visibleCountPill">0 questions shown</span>
+      </div>
+
+      <div class="questions-stack" id="questionsContainer"></div>
+    </main>
+  </div>
+
+  <div class="save-toast" id="saveToast">Progress saved</div>
+
+  <script src="questions.js"></script>
+  <script>
+    const STORAGE_KEY = "access_cpg_dashboard_v1";
+
+    const state = loadState();
+    let activeSection = state.activeSection || "all";
+    let searchTerm = "";
+    let statusFilter = "all";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        theme: "light",
+        activeSection: "all",
+        answers: {},      // { [qId]: "A" }
+        revealed: {},     // { [qId]: true }
+        bookmarks: {},    // { [qId]: true }
+        notes: {}         // { [qId]: "..." }
+      };
+    }
+
+    function saveState(showMsg = true) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (showMsg) {
+        const toast = document.getElementById("saveToast");
+        toast.classList.add("show");
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 1400);
+      }
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      const btn = document.getElementById("themeToggleBtn");
+      btn.textContent = theme === "dark" ? "☀️ White Mode" : "🌙 Dark Mode";
+    }
+
+    function getSections() {
+      const map = new Map();
+      CPG_QUESTIONS.forEach(q => {
+        if (!map.has(q.section)) map.set(q.section, []);
+        map.get(q.section).push(q);
+      });
+      return Array.from(map.entries());
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderStats() {
+      const total = CPG_QUESTIONS.length;
+      let answered = 0, correct = 0, bookmarks = 0;
+
+      CPG_QUESTIONS.forEach(q => {
+        if (state.answers[q.id]) {
+          answered++;
+          if (state.answers[q.id] === q.confirmedAnswer) correct++;
+        }
+        if (state.bookmarks[q.id]) bookmarks++;
+      });
+
+      const pct = total ? Math.round((answered / total) * 100) : 0;
+      const acc = answered ? Math.round((correct / answered) * 100) : 0;
+
+      document.getElementById("progressPercent").textContent = pct + "%";
+      document.getElementById("progressBar").style.width = pct + "%";
+      document.getElementById("statAnswered").textContent = `${answered}/${total}`;
+      document.getElementById("statAccuracy").textContent = acc + "%";
+      document.getElementById("statCorrect").textContent = correct;
+      document.getElementById("statBookmarks").textContent = bookmarks;
+    }
+
+    function renderSections() {
+      const list = document.getElementById("sectionList");
+      const sections = getSections();
+
+      const totalAnswered = CPG_QUESTIONS.filter(q => state.answers[q.id]).length;
+      let html = `
+        <button class="section-btn ${activeSection === "all" ? "active" : ""}" data-section="all">
+          <span>All Sections</span>
+          <span class="pill">${totalAnswered}/${CPG_QUESTIONS.length}</span>
+        </button>
+      `;
+
+      sections.forEach(([secName, items]) => {
+        const done = items.filter(q => state.answers[q.id]).length;
+        html += `
+          <button class="section-btn ${activeSection === secName ? "active" : ""}" data-section="${escapeHtml(secName)}">
+            <span>${escapeHtml(secName)}</span>
+            <span class="pill">${done}/${items.length}</span>
+          </button>
+        `;
+      });
+
+      list.innerHTML = html;
+      list.querySelectorAll(".section-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeSection = btn.getAttribute("data-section");
+          state.activeSection = activeSection;
+          saveState(false);
+          renderSections();
+          renderQuestions();
+        });
+      });
+    }
+
+    function getFilteredQuestions() {
+      return CPG_QUESTIONS.filter(q => {
+        if (activeSection !== "all" && q.section !== activeSection) return false;
+
+        const userAns = state.answers[q.id];
+        if (statusFilter === "unanswered" && userAns) return false;
+        if (statusFilter === "correct" && userAns !== q.confirmedAnswer) return false;
+        if (statusFilter === "wrong" && (!userAns || userAns === q.confirmedAnswer)) return false;
+        if (statusFilter === "bookmarked" && !state.bookmarks[q.id]) return false;
+        if (statusFilter === "updated" && !q.policyUpdated) return false;
+
+        if (searchTerm.trim()) {
+          const term = searchTerm.toLowerCase();
+          const blob = `${q.number} ${q.question} ${Object.values(q.options).join(" ")} ${q.reason} ${q.section}`.toLowerCase();
+          if (!blob.includes(term)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById("questionsContainer");
+      const filtered = getFilteredQuestions();
+
+      document.getElementById("activeSectionTitle").textContent =
+        activeSection === "all" ? "All Sections" : activeSection;
+      document.getElementById("visibleCountPill").textContent =
+        `${filtered.length} question${filtered.length === 1 ? "" : "s"} shown`;
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card empty-state">No questions match your current filter or search.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(q => {
+        const userAns = state.answers[q.id];
+        const isRevealed = Boolean(userAns || state.revealed[q.id]);
+        const isCorrect = userAns === q.confirmedAnswer;
+        const isBookmarked = Boolean(state.bookmarks[q.id]);
+
+        const optionsHtml = Object.entries(q.options).map(([key, val]) => {
+          let cls = "opt-btn";
+          if (isRevealed) {
+            if (key === q.confirmedAnswer && userAns === key) cls += " selected-correct";
+            else if (key === userAns && userAns !== q.confirmedAnswer) cls += " selected-wrong";
+            else if (key === q.confirmedAnswer) cls += " reveal-correct";
+          }
+          return `
+            <button class="${cls}" data-qid="${q.id}" data-opt="${key}">
+              <span class="opt-key">${key}.</span>
+              <span>${escapeHtml(val)}</span>
+            </button>
+          `;
+        }).join("");
+
+        let reasonHtml = "";
+        if (isRevealed) {
+          const statusClass = userAns ? (isCorrect ? "correct" : "wrong") : "";
+          const verdictText = userAns
+            ? (isCorrect ? "✅ Correct" : `❌ Incorrect (You chose ${userAns})`)
+            : "📖 Answer Revealed";
+
+          reasonHtml = `
+            <div class="reason-box ${statusClass}">
+              <div class="reason-title">
+                <span>${verdictText}</span>
+                <span class="pill">Confirmed Answer: <strong>${q.confirmedAnswer}</strong></span>
+                ${q.pdfAnswer && q.pdfAnswer !== q.confirmedAnswer
+                  ? `<span class="pill pill-warn">Test PDF Marked: ${escapeHtml(q.pdfAnswer)}</span>`
+                  : `<span class="pill">Test PDF Marked: ${escapeHtml(q.pdfAnswer || q.confirmedAnswer)}</span>`
+                }
+              </div>
+              <div><strong>Reason &amp; CPG Reference:</strong> ${escapeHtml(q.reason)}</div>
+            </div>
+          `;
+        }
+
+        return `
+          <article class="q-card" id="q-${q.id}">
+            <div class="q-top">
+              <div class="q-badges">
+                <span class="q-num">Q${q.number}</span>
+                <span class="pill">${escapeHtml(q.section)}</span>
+                ${q.policyUpdated ? `<span class="pill pill-warn">2023 CPG Updated</span>` : ""}
+              </div>
+              <button class="bookmark-btn ${isBookmarked ? "active" : ""}" data-bookmark="${q.id}">
+                ${isBookmarked ? "★ Saved" : "☆ Bookmark"}
+              </button>
+            </div>
+
+            <p class="q-text">${escapeHtml(q.question)}</p>
+
+            <div class="options-list">${optionsHtml}</div>
+
+            <div class="q-footer">
+              <button class="btn" data-reveal="${q.id}">
+                ${isRevealed ? "Hide Answer & Reason" : "Show Answer & Reason"}
+              </button>
+              ${userAns ? `<button class="btn" data-clear="${q.id}">Clear My Choice</button>` : ""}
+            </div>
+
+            ${reasonHtml}
+
+            <textarea class="notes-area" data-note="${q.id}" placeholder="Personal study note for Q${q.number} (auto-saved)...">${escapeHtml(state.notes[q.id] || "")}</textarea>
+          </article>
+        `;
+      }).join("");
+
+      // Attach listeners
+      container.querySelectorAll("[data-opt]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qid = btn.getAttribute("data-qid");
+          const opt = btn.getAttribute("data-opt");
+          state.answers[qid] = opt;
+          state.revealed[qid] = true;
+          saveState();
+          renderStats();
+          renderSections();
+          renderQuestions();
+        });
+      });
+
+      container.querySelectorAll("[data-reveal]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qid = btn.getAttribute("data-reveal");
+          if (state.answers[qid]) {
+            // If answered, toggle visibility only via clearing or keep shown
+            state.revealed[qid] = !state.revealed[qid];
+            if (!state.revealed[qid]) delete state.answers[qid];
+          } else {
+            state.revealed[qid] = !state.revealed[qid];
+          }
+          saveState();
+          renderStats();
+          renderSections();
+          renderQuestions();
+        });
+      });
+
+      container.querySelectorAll("[data-clear]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qid = btn.getAttribute("data-clear");
+          delete state.answers[qid];
+          delete state.revealed[qid];
+          saveState();
+          renderStats();
+          renderSections();
+          renderQuestions();
+        });
+      });
+
+      container.querySelectorAll("[data-bookmark]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qid = btn.getAttribute("data-bookmark");
+          if (state.bookmarks[qid]) delete state.bookmarks[qid];
+          else state.bookmarks[qid] = true;
+          saveState();
+          renderStats();
+          renderQuestions();
+        });
+      });
+
+      container.querySelectorAll("[data-note]").forEach(area => {
+        area.addEventListener("input", () => {
+          const qid = area.getAttribute("data-note");
+          state.notes[qid] = area.value;
+          saveState();
+        });
+      });
+    }
+
+    // Global controls
+    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      applyTheme(state.theme);
+      saveState();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchTerm = e.target.value;
+      renderQuestions();
+    });
+
+    document.getElementById("statusFilter").addEventListener("change", e => {
+      statusFilter = e.target.value;
+      renderQuestions();
+    });
+
+    document.getElementById("revealSectionBtn").addEventListener("click", () => {
+      getFilteredQuestions().forEach(q => { state.revealed[q.id] = true; });
+      saveState();
+      renderQuestions();
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `access-cpg-progress-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+    });
+
+    document.getElementById("importInput").addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(reader.result);
+          Object.assign(state, imported);
+          applyTheme(state.theme || "light");
+          activeSection = state.activeSection || "all";
+          saveState();
+          renderStats();
+          renderSections();
+          renderQuestions();
+        } catch {
+          alert("Invalid JSON progress file.");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (!confirm("Reset all saved answers, bookmarks, and notes?")) return;
+      state.answers = {};
+      state.revealed = {};
+      state.bookmarks = {};
+      state.notes = {};
+      saveState();
+      renderStats();
+      renderSections();
+      renderQuestions();
+    });
+
+    // Init
+    applyTheme(state.theme || "light");
+    renderStats();
+    renderSections();
+    renderQuestions();
+  </script>
+</body>
+</html>
