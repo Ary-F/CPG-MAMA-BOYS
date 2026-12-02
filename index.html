@@ -571,4 +571,498 @@
       <div class="brand-badge">CPG</div>
       <div class="brand-text">
         <h1>Access Bank CPG Test</h1>
-        <p>Verified against July 20
+        <p>Verified against July 2023 Credit Risk Policy Guide</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="themeToggleBtn" title="Switch Dark or White Mode">🌙 Dark</button>
+      <button class="btn btn-danger" id="resetBtn" title="Clear saved progress">↺ <span class="btn-label-hide-sm">Reset</span></button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong>Your Progress</strong>
+          <span class="pill" id="progressPercent">0%</span>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-val" id="statAnswered">0/0</div>
+            <div class="stat-label">Answered</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statAccuracy">0%</div>
+            <div class="stat-label">Accuracy</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statCorrect">0</div>
+            <div class="stat-label">Correct</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statBookmarks">0</div>
+            <div class="stat-label">Saved</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Section Picker -->
+      <div class="card mobile-sections-card">
+        <label for="mobileSectionSelect" style="font-size:0.84rem;font-weight:700;display:block;margin-bottom:0.4rem;">Jump to Section</label>
+        <select id="mobileSectionSelect" class="select-input"></select>
+        <div class="mobile-pills" id="mobilePills"></div>
+      </div>
+
+      <!-- Desktop Section Sidebar -->
+      <div class="card desktop-sections-card">
+        <strong>Sections</strong>
+        <div class="section-list" id="sectionList"></div>
+      </div>
+    </aside>
+
+    <main id="questionsTop">
+      <div class="controls-bar">
+        <input type="text" id="searchInput" class="search-input" placeholder="Search questions, keywords, or CPG pages..." />
+        <select id="statusFilter" class="select-input">
+          <option value="all">All Questions</option>
+          <option value="unanswered">Unanswered Only</option>
+          <option value="correct">Correct Only</option>
+          <option value="wrong">Wrong Only</option>
+          <option value="bookmarked">Saved / Bookmarked</option>
+          <option value="updated">2023 CPG Policy Updated</option>
+        </select>
+        <button class="btn btn-primary" id="revealSectionBtn">Reveal Shown</button>
+      </div>
+
+      <div class="section-header">
+        <h2 id="activeSectionTitle">All Sections</h2>
+        <span class="pill" id="visibleCountPill">0 questions</span>
+      </div>
+
+      <div class="questions-stack" id="questionsContainer"></div>
+      <div class="load-more-wrap" id="loadMoreWrap"></div>
+    </main>
+  </div>
+
+  <button class="top-fab" id="topFab" title="Back to top">↑</button>
+  <div class="save-toast" id="saveToast">Progress saved</div>
+
+  <script>window.CPG_QUESTIONS = window.CPG_QUESTIONS || [];</script>
+  <script src="questions.js"></script>
+  <script src="questions-2.js"></script>
+  <script src="questions-3.js"></script>
+  <script src="questions-4.js"></script>
+  <script src="questions-5.js"></script>
+  <script src="questions-6.js"></script>
+
+  <script>
+    const STORAGE_KEY = "access_cpg_dashboard_v1";
+    const PAGE_SIZE = 25;
+
+    const state = loadState();
+    let activeSection = state.activeSection || "all";
+    let searchTerm = "";
+    let statusFilter = "all";
+    let visibleLimit = PAGE_SIZE;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        theme: "light",
+        activeSection: "all",
+        answers: {},
+        revealed: {},
+        bookmarks: {},
+        notes: {}
+      };
+    }
+
+    function saveState(showMsg = true) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (showMsg) {
+        const toast = document.getElementById("saveToast");
+        toast.classList.add("show");
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 1300);
+      }
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      const btn = document.getElementById("themeToggleBtn");
+      btn.textContent = theme === "dark" ? "☀️ White" : "🌙 Dark";
+    }
+
+    function getSections() {
+      const map = new Map();
+      CPG_QUESTIONS.forEach(q => {
+        if (!map.has(q.section)) map.set(q.section, []);
+        map.get(q.section).push(q);
+      });
+      return Array.from(map.entries());
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderStats() {
+      const total = CPG_QUESTIONS.length;
+      let answered = 0, correct = 0, bookmarks = 0;
+
+      CPG_QUESTIONS.forEach(q => {
+        if (state.answers[q.id]) {
+          answered++;
+          if (state.answers[q.id] === q.confirmedAnswer) correct++;
+        }
+        if (state.bookmarks[q.id]) bookmarks++;
+      });
+
+      const pct = total ? Math.round((answered / total) * 100) : 0;
+      const acc = answered ? Math.round((correct / answered) * 100) : 0;
+
+      document.getElementById("progressPercent").textContent = pct + "%";
+      document.getElementById("progressBar").style.width = pct + "%";
+      document.getElementById("statAnswered").textContent = `${answered}/${total}`;
+      document.getElementById("statAccuracy").textContent = acc + "%";
+      document.getElementById("statCorrect").textContent = correct;
+      document.getElementById("statBookmarks").textContent = bookmarks;
+    }
+
+    function selectSection(sec, scrollToQ = false) {
+      activeSection = sec;
+      state.activeSection = sec;
+      visibleLimit = PAGE_SIZE;
+      saveState(false);
+      renderSections();
+      renderQuestions();
+      if (scrollToQ && window.innerWidth <= 960) {
+        document.getElementById("questionsTop").scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    function renderSections() {
+      const sections = getSections();
+      const totalAnswered = CPG_QUESTIONS.filter(q => state.answers[q.id]).length;
+
+      // Desktop list
+      const list = document.getElementById("sectionList");
+      let deskHtml = `
+        <button class="section-btn ${activeSection === "all" ? "active" : ""}" data-section="all">
+          <span>All Sections</span>
+          <span class="pill">${totalAnswered}/${CPG_QUESTIONS.length}</span>
+        </button>
+      `;
+
+      // Mobile select & pills
+      const mobileSelect = document.getElementById("mobileSectionSelect");
+      let selectHtml = `<option value="all" ${activeSection === "all" ? "selected" : ""}>All Sections (${totalAnswered}/${CPG_QUESTIONS.length})</option>`;
+      let pillsHtml = `<button class="m-pill ${activeSection === "all" ? "active" : ""}" data-section="all">All (${totalAnswered}/${CPG_QUESTIONS.length})</button>`;
+
+      sections.forEach(([secName, items]) => {
+        const done = items.filter(q => state.answers[q.id]).length;
+        const shortLabel = secName.length > 26 ? secName.slice(0, 26) + "…" : secName;
+
+        deskHtml += `
+          <button class="section-btn ${activeSection === secName ? "active" : ""}" data-section="${escapeHtml(secName)}">
+            <span>${escapeHtml(secName)}</span>
+            <span class="pill">${done}/${items.length}</span>
+          </button>
+        `;
+        selectHtml += `<option value="${escapeHtml(secName)}" ${activeSection === secName ? "selected" : ""}>${escapeHtml(secName)} (${done}/${items.length})</option>`;
+        pillsHtml += `<button class="m-pill ${activeSection === secName ? "active" : ""}" data-section="${escapeHtml(secName)}">${escapeHtml(shortLabel)} (${done}/${items.length})</button>`;
+      });
+
+      list.innerHTML = deskHtml;
+      mobileSelect.innerHTML = selectHtml;
+      document.getElementById("mobilePills").innerHTML = pillsHtml;
+
+      list.querySelectorAll(".section-btn").forEach(btn => {
+        btn.addEventListener("click", () => selectSection(btn.getAttribute("data-section")));
+      });
+
+      document.getElementById("mobilePills").querySelectorAll(".m-pill").forEach(btn => {
+        btn.addEventListener("click", () => selectSection(btn.getAttribute("data-section"), true));
+      });
+    }
+
+    function getFilteredQuestions() {
+      return CPG_QUESTIONS.filter(q => {
+        if (activeSection !== "all" && q.section !== activeSection) return false;
+
+        const userAns = state.answers[q.id];
+        if (statusFilter === "unanswered" && userAns) return false;
+        if (statusFilter === "correct" && userAns !== q.confirmedAnswer) return false;
+        if (statusFilter === "wrong" && (!userAns || userAns === q.confirmedAnswer)) return false;
+        if (statusFilter === "bookmarked" && !state.bookmarks[q.id]) return false;
+        if (statusFilter === "updated" && !q.policyUpdated) return false;
+
+        if (searchTerm.trim()) {
+          const term = searchTerm.toLowerCase();
+          const blob = `${q.number} ${q.question} ${Object.values(q.options).join(" ")} ${q.reason} ${q.section}`.toLowerCase();
+          if (!blob.includes(term)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById("questionsContainer");
+      const loadMoreWrap = document.getElementById("loadMoreWrap");
+      const filtered = getFilteredQuestions();
+
+      document.getElementById("activeSectionTitle").textContent =
+        activeSection === "all" ? "All Sections" : activeSection;
+      document.getElementById("visibleCountPill").textContent =
+        `${filtered.length} question${filtered.length === 1 ? "" : "s"}`;
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card empty-state">No questions found. Make sure all question files (<code>questions.js</code> – <code>questions-6.js</code>) are uploaded, or adjust your filter.</div>`;
+        loadMoreWrap.innerHTML = "";
+        return;
+      }
+
+      const slice = filtered.slice(0, visibleLimit);
+
+      container.innerHTML = slice.map(q => {
+        const userAns = state.answers[q.id];
+        const isRevealed = Boolean(userAns || state.revealed[q.id]);
+        const isCorrect = userAns === q.confirmedAnswer;
+        const isBookmarked = Boolean(state.bookmarks[q.id]);
+        const hasNote = Boolean((state.notes[q.id] || "").trim());
+
+        const optionsHtml = Object.entries(q.options).map(([key, val]) => {
+          let cls = "opt-btn";
+          if (isRevealed) {
+            if (key === q.confirmedAnswer && userAns === key) cls += " selected-correct";
+            else if (key === userAns && userAns !== q.confirmedAnswer) cls += " selected-wrong";
+            else if (key === q.confirmedAnswer) cls += " reveal-correct";
+          }
+          return `
+            <button class="${cls}" data-qid="${q.id}" data-opt="${key}">
+              <span class="opt-key">${key}.</span>
+              <span>${escapeHtml(val)}</span>
+            </button>
+          `;
+        }).join("");
+
+        let reasonHtml = "";
+        if (isRevealed) {
+          const statusClass = userAns ? (isCorrect ? "correct" : "wrong") : "";
+          const verdictText = userAns
+            ? (isCorrect ? "✅ Correct" : `❌ Incorrect (You picked ${userAns})`)
+            : "📖 Answer Revealed";
+
+          reasonHtml = `
+            <div class="reason-box ${statusClass}">
+              <div class="reason-title">
+                <span>${verdictText}</span>
+                <span class="pill">Confirmed: <strong>${q.confirmedAnswer}</strong></span>
+                ${q.pdfAnswer && q.pdfAnswer !== q.confirmedAnswer
+                  ? `<span class="pill pill-warn">PDF Marked: ${escapeHtml(q.pdfAnswer)}</span>`
+                  : `<span class="pill">PDF Marked: ${escapeHtml(q.pdfAnswer || q.confirmedAnswer)}</span>`
+                }
+              </div>
+              <div><strong>Reason &amp; CPG Reference:</strong> ${escapeHtml(q.reason)}</div>
+            </div>
+          `;
+        }
+
+        return `
+          <article class="q-card" id="q-${q.id}">
+            <div class="q-top">
+              <div class="q-badges">
+                <span class="q-num">Q${q.number}</span>
+                <span class="pill">${escapeHtml(q.section)}</span>
+                ${q.policyUpdated ? `<span class="pill pill-warn">2023 CPG Updated</span>` : ""}
+              </div>
+              <button class="bookmark-btn ${isBookmarked ? "active" : ""}" data-bookmark="${q.id}">
+                ${isBookmarked ? "★ Saved" : "☆ Save"}
+              </button>
+            </div>
+
+            <p class="q-text">${escapeHtml(q.question)}</p>
+
+            <div class="options-list">${optionsHtml}</div>
+
+            <div class="q-footer">
+              <button class="btn" data-reveal="${q.id}">
+                ${isRevealed ? "Hide Reason" : "Show Answer & Reason"}
+              </button>
+              <button class="btn" data-toggle-note="${q.id}">
+                📝 ${hasNote ? "Note Saved" : "Add Note"}
+              </button>
+              ${userAns ? `<button class="btn" data-clear="${q.id}">Clear</button>` : ""}
+            </div>
+
+            ${reasonHtml}
+
+            <div class="notes-wrap ${hasNote ? "open" : ""}" id="note-wrap-${q.id}">
+              <textarea class="notes-area" data-note="${q.id}" placeholder="Write your study note for Q${q.number}...">${escapeHtml(state.notes[q.id] || "")}</textarea>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      // Load more buttons
+      if (filtered.length > visibleLimit) {
+        const remaining = filtered.length - visibleLimit;
+        loadMoreWrap.innerHTML = `
+          <button class="btn btn-primary" id="loadMoreBtn">Load 25 More (${remaining} remaining)</button>
+          <button class="btn" id="showAllBtn" style="margin-left:0.4rem;">Show All ${filtered.length}</button>
+        `;
+        document.getElementById("loadMoreBtn").addEventListener("click", () => {
+          visibleLimit += PAGE_SIZE;
+          renderQuestions();
+        });
+        document.getElementById("showAllBtn").addEventListener("click", () => {
+          visibleLimit = filtered.length;
+          renderQuestions();
+        });
+      } else {
+        loadMoreWrap.innerHTML = "";
+      }
+
+      // Event bindings
+      container.querySelectorAll("[data-opt]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qid = btn.getAttribute("data-qid");
+          const opt = btn.getAttribute("data-opt");
+          state.answers[qid] = opt;
+          state.revealed[qid] = true;
+          saveState();
+          renderStats();
+          renderSections();
+          renderQuestions();
+        });
+      });
+
+      container.querySelectorAll("[data-reveal]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qid = btn.getAttribute("data-reveal");
+          if (state.answers[qid]) {
+            state.revealed[qid] = !state.revealed[qid];
+            if (!state.revealed[qid]) delete state.answers[qid];
+          } else {
+            state.revealed[qid] = !state.revealed[qid];
+          }
+          saveState();
+          renderStats();
+          renderSections();
+          renderQuestions();
+        });
+      });
+
+      container.querySelectorAll("[data-toggle-note]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qid = btn.getAttribute("data-toggle-note");
+          const wrap = document.getElementById(`note-wrap-${qid}`);
+          wrap.classList.toggle("open");
+          if (wrap.classList.contains("open")) {
+            wrap.querySelector("textarea").focus();
+          }
+        });
+      });
+
+      container.querySelectorAll("[data-clear]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qid = btn.getAttribute("data-clear");
+          delete state.answers[qid];
+          delete state.revealed[qid];
+          saveState();
+          renderStats();
+          renderSections();
+          renderQuestions();
+        });
+      });
+
+      container.querySelectorAll("[data-bookmark]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qid = btn.getAttribute("data-bookmark");
+          if (state.bookmarks[qid]) delete state.bookmarks[qid];
+          else state.bookmarks[qid] = true;
+          saveState();
+          renderStats();
+          renderQuestions();
+        });
+      });
+
+      container.querySelectorAll("[data-note]").forEach(area => {
+        area.addEventListener("input", () => {
+          const qid = area.getAttribute("data-note");
+          state.notes[qid] = area.value;
+          saveState();
+        });
+      });
+    }
+
+    // Global Listeners
+    document.getElementById("mobileSectionSelect").addEventListener("change", e => {
+      selectSection(e.target.value, true);
+    });
+
+    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      applyTheme(state.theme);
+      saveState();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchTerm = e.target.value;
+      visibleLimit = PAGE_SIZE;
+      renderQuestions();
+    });
+
+    document.getElementById("statusFilter").addEventListener("change", e => {
+      statusFilter = e.target.value;
+      visibleLimit = PAGE_SIZE;
+      renderQuestions();
+    });
+
+    document.getElementById("revealSectionBtn").addEventListener("click", () => {
+      getFilteredQuestions().slice(0, visibleLimit).forEach(q => { state.revealed[q.id] = true; });
+      saveState();
+      renderQuestions();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (!confirm("Reset all saved answers, bookmarks, and notes?")) return;
+      state.answers = {};
+      state.revealed = {};
+      state.bookmarks = {};
+      state.notes = {};
+      saveState();
+      renderStats();
+      renderSections();
+      renderQuestions();
+    });
+
+    window.addEventListener("scroll", () => {
+      const fab = document.getElementById("topFab");
+      if (window.scrollY > 360) fab.classList.add("visible");
+      else fab.classList.remove("visible");
+    });
+
+    document.getElementById("topFab").addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Init
+    applyTheme(state.theme || "light");
+    renderStats();
+    renderSections();
+    renderQuestions();
+  </script>
+</body>
+</html>
