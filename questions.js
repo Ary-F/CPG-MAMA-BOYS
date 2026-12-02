@@ -1063,4 +1063,1079 @@ window.CPG_QUESTIONS = [
     pdfAnswer: "B", confirmedAnswer: "B", policyUpdated: false,
     reason: "Confirmed in July 2023 CPG Section 6.2.13 (p. 124): 'Credit Documentation shall on a monthly basis prepare a report on deferrals and the status clearly identifying defaults for circulation to Executive Management...'"
   }
+  // ================= BATCH 2: SECTIONS 5 & 6 (Q101 - Q207) =================
+window.CPG_QUESTIONS.push(
+  // ================= SECTION 5: EXPOSURE QUALITY, DELINQUENCY & RECOVERY =================
+  {
+    id: "q101", number: 101, section: "5. Exposure Quality, Delinquency & Recovery",
+    question: "What may trigger the need for an Exposure Quality Review?",
+    options: {
+      A: "A change in relationship Management",
+      B: "Identification of a decline in the quality of the facility",
+      C: "Significant change in the indemnity of the customer."
+    },
+    pdfAnswer: "B", confirmedAnswer: "B", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 6.3.14 (p. 127): 'Exposure Quality review will be triggered by the identification of a decline or potential for decline in the quality of the credit facility.'"
+  },
+  {
+    id: "q102", number: 102, section: "5. Exposure Quality, Delinquency & Recovery",
+    question: "How often must the MCC institute periodic reviews of exposure in the bank?",
+    options: { A: "Weekly", B: "Quarterly", C: "Annually" },
+    pdfAnswer: "B", confirmedAnswer: "B", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 6.3.14 (p. 127): MCC institutes periodic reviews of exposures above a defined threshold, and 'at a minimum these portfolio reviews shall be performed quarterly.'"
+  },
+  {
+    id: "q103", number: 103, section: "5. Exposure Quality, Delinquency & Recovery",
+    question: "The overall responsibility of sustaining the quality of individual risk exposure is primarily that of:",
+    options: {
+      A: "Head, Credit Risk Management",
+      B: "Group Head of Market facing biz unit",
+      C: "Relationship Manager",
+      D: "Executive Management",
+      E: "MCC"
+    },
+    pdfAnswer: "C", confirmedAnswer: "C", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 6.4.20 (p. 133): 'The overall responsibility of sustaining the quality of individual credit risk exposures is primarily that of the Relationship Management.'"
+  },
+  {
+    id: "q104", number: 104, section: "5. Exposure Quality, Delinquency & Recovery",
+    question: "The CPG provides that the discovery of any declining risk exposure must be brought to the notice of the Chairman of Criticized Assets Committee within:",
+    options: {
+      A: "24hrs of the discovery",
+      B: "48hrs of the discovery",
+      C: "72hrs",
+      D: "7 days"
+    },
+    pdfAnswer: "D", confirmedAnswer: "D", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 6.4.20 (p. 134): where the Business ED and CRO decide to escalate a declining risk exposure to the Chairman of CAC, 'it shall be done within one week [7 days] of such development.'"
+  },
+  {
+    id: "q105", number: 105, section: "5. Exposure Quality, Delinquency & Recovery",
+    question: "Whose responsibility will it be to make this report to the chairman of the CAC?",
+    options: {
+      A: "Relationship management",
+      B: "Group Head of Business unit",
+      C: "ED of business unit",
+      D: "Head, Credit Risk Management",
+      E: "ED of business unit & Head, Credit Risk Management"
+    },
+    pdfAnswer: "E", confirmedAnswer: "E", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 6.4.20 (p. 134): decline in risk exposure quality is brought to the Business ED and the Chief Risk Officer (Head of CRM), who jointly decide on escalation to the Chairman of CAC."
+  },
+  {
+    id: "q106", number: 106, section: "5. Exposure Quality, Delinquency & Recovery",
+    question: "In the event that the collateral for a credit facility is a mortgage on landed property, which one of the following is a condition precedent to final approval of the credit request?",
+    options: {
+      A: "Governor’s consent",
+      B: "Registration at land registry/Corporate Affairs Commission",
+      C: "Receipt of certificate of good title from search",
+      D: "All of the above."
+    },
+    pdfAnswer: "C", confirmedAnswer: "C", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 7.7.2.4 (p. 166): receipt of a certificate of good title from the search report is part of pre-approval/availment documentation, whereas Governor's consent and Registry/CAC registration fall under perfection."
+  },
+  {
+    id: "q107", number: 107, section: "5. Exposure Quality, Delinquency & Recovery",
+    question: "Whose responsibility is it under the CPG to develop and implement a collateral management plan in respect of each facility?",
+    options: {
+      A: "Legal department.",
+      B: "Relationship Management",
+      C: "Credit Risk Management"
+    },
+    pdfAnswer: "C", confirmedAnswer: "C", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 7.4 (p. 154) & Section 6.4.19 (p. 132–133): Credit Risk Management implements the collateral management policy and monitors eligibility, valuation methodology, frequency, and LTV."
+  },
+  {
+    id: "q108", number: 108, section: "5. Exposure Quality, Delinquency & Recovery",
+    question: "In the event of non-compliance with collateralization conditions, whose responsibility is it to report to the Chairman, CAC?",
+    options: {
+      A: "Legal department",
+      B: "Relationship Manager",
+      C: "Credit Risk Management",
+      D: "Customer"
+    },
+    pdfAnswer: "C", confirmedAnswer: "C", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 6.4.19 (p. 133) & 4.2.2.2 (p. 44): Credit Risk Management reports any breaches in collateral-related policies to the appropriate authority/committees and alerts Credit Admin to take corrective action."
+  },
+  {
+    id: "q109", number: 109, section: "5. Exposure Quality, Delinquency & Recovery",
+    question: "What is the time frame within which the report will be made?",
+    options: {
+      A: "Within 24hrs",
+      B: "Within 48hrs",
+      C: "Within 72hrs",
+      D: "Within 7 days"
+    },
+    pdfAnswer: "D", confirmedAnswer: "D", policyUpdated: false,
+    reason: "Aligned with the 1-week (7 days) CAC escalation window in July 2023 CPG Section 6.4.20 (p. 134). Note that routine collateral policy breach summaries are also reported monthly to MCC per Section 4.2.2.2 (p. 44)."
+  },
+  {
+    id: "q110", number: 110, section: "5. Exposure Quality, Delinquency & Recovery",
+    question: "In the event of delinquency, a formal notice shall be made to the customer within ------- working days of default. A second notice shall be made after ------- working days of the first notice.",
+    options: {
+      A: "7 days -------- 14 days",
+      B: "14 days -------- 28 days",
+      C: "10 days ----------- 20 days"
+    },
+    pdfAnswer: "C", confirmedAnswer: "C", policyUpdated: false,
+    reason: "Confirmed by the legacy CPG delinquency notice schedule (10 working days of default, second notice after 20 working days). In July 2023 CPG Section 4.2.2.6 (p. 46), Legal Department prepares and issues demand notices for classified facilities."
+  },
+  {
+    id: "q111", number: 111, section: "5. Exposure Quality, Delinquency & Recovery",
+    question: "The CPG provides that a credit watch list of non-performing / delinquent credits shall be prepared for circulation. How regularly must this report be generated?",
+    options: { A: "Weekly", B: "Monthly", C: "Quarterly", D: "Daily" },
+    pdfAnswer: "B", confirmedAnswer: "B", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 8.1 (p. 189): 'Asset Classification should be done on a continuous basis and reported in monthly intervals.' (Quarterly delinquent facility summaries are also sent to CAC per Table 5, p. 216)."
+  },
+  {
+    id: "q112", number: 112, section: "5. Exposure Quality, Delinquency & Recovery",
+    question: "Under the CPG, the responsibility for delinquency Management shall be that of?",
+    options: {
+      A: "Legal department",
+      B: "Credit Risk Management",
+      C: "Relationship Management",
+      D: "Remedial Assets unit"
+    },
+    pdfAnswer: "D", confirmedAnswer: "D", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 8.4.2 (p. 200): 'Once the account is classified as NPL then it should be managed under a dedicated remedial process. Responsibility for such accounts should be assigned to the Remedial Assets Management Unit.'"
+  },
+  {
+    id: "q113", number: 113, section: "5. Exposure Quality, Delinquency & Recovery",
+    question: "Under the CPG, all non performing / delinquent credits shall be classified as remedial assets after…",
+    options: { A: "90 days", B: "180 days", C: "360 days" },
+    pdfAnswer: "C", confirmedAnswer: "C", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 8.4.2.3 (p. 203): where principal/interest are unpaid for more than 360 days ('Lost' under 8.1.2.3), deliberate full-scale recovery/remedial action commences (accounts may also be transferred earlier via CAC decision per 8.4.2)."
+  },
+  {
+    id: "q114", number: 114, section: "5. Exposure Quality, Delinquency & Recovery",
+    question: "Which one of the following is True? Credit facilities may be restructured:",
+    options: {
+      A: "At the request of the Obligor requiring a revision of the credit terms and condition",
+      B: "By the RM on identification of need to restructure based on performance of the facility",
+      C: "Both A & B"
+    },
+    pdfAnswer: "C", confirmedAnswer: "C", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 6.5.4 (p. 138–139): restructuring covers both bank-initiated proactive/strategic restructuring and borrower-requested restructuring (which must be completed within 15 days of request)."
+  },
+  {
+    id: "q115", number: 115, section: "5. Exposure Quality, Delinquency & Recovery",
+    question: "How much loan loss provisioning must be made for outstanding credit facility not specifically provided for?",
+    options: { A: "5%", B: "2%", C: "1%" },
+    pdfAnswer: "C", confirmedAnswer: "B", policyUpdated: true,
+    reason: "Updated in July 2023 CPG Section 8.2.1 General Provisions (p. 193): 'The bank will also make a general provision of at least 2% of outstanding credit facility balances not specifically provided for' (the older CPG test used 1%)."
+  },
+  {
+    id: "q116", number: 116, section: "5. Exposure Quality, Delinquency & Recovery",
+    question: "How much loan loss provisioning must be made in the bank’s books for credit exposures classified as ‘Substandard’?",
+    options: { A: "10%", B: "20%", C: "30%" },
+    pdfAnswer: "A", confirmedAnswer: "A", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 8.2.1 (p. 192): 'Sub-Standard Credit Facilities: 10% of the outstanding balance' (for principal not yet due; overdue >90 days is 100% provided)."
+  },
+  {
+    id: "q117", number: 117, section: "5. Exposure Quality, Delinquency & Recovery",
+    question: "Where a non performing credit exposure has been classified as ‘doubtful’, how much loan loss provisioning must be made?",
+    options: { A: "10%", B: "20%", C: "50%" },
+    pdfAnswer: "C", confirmedAnswer: "C", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 8.2.1 (p. 192): 'Doubtful Credit Facilities: 50% of the outstanding balance.'"
+  },
+  {
+    id: "q118", number: 118, section: "5. Exposure Quality, Delinquency & Recovery",
+    question: "Where a credit exposure has been classified as ‘lost’, how much loan loss provision does the CPG stipulate?",
+    options: { A: "100%", B: "75%", C: "50%" },
+    pdfAnswer: "A", confirmedAnswer: "A", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 8.2.1 (p. 193): 'Lost Credit Facilities: 100% of the outstanding balance.'"
+  },
+  {
+    id: "q119", number: 119, section: "5. Exposure Quality, Delinquency & Recovery",
+    question: "Consideration of interest waivers and/or credit charge shall be limited only to credit exposure classified as:",
+    options: { A: "“Gone”", B: "“Doubtful”", C: "“Lost”" },
+    pdfAnswer: "C", confirmedAnswer: "C", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 8.3.2 (p. 198): 'Consideration of waivers of interest and/or credit charge shall be limited to credit exposures classified as lost' (note: Section 8.3.7 p. 200 on Full & Final Settlement also covers substandard and doubtful where full recovery prospects are dim)."
+  },
+  {
+    id: "q120", number: 120, section: "5. Exposure Quality, Delinquency & Recovery",
+    question: "Discussions and negotiation in respect of repayment / waiver is the responsibility of:",
+    options: {
+      A: "Relationship Manager",
+      B: "Credit risk Management",
+      C: "Remedial Asset Unit",
+      D: "Executive Management"
+    },
+    pdfAnswer: "C", confirmedAnswer: "C", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 8.3.2 (p. 198): 'Discussions and negotiation in respect of repayment / waiver terms shall be the responsibility of Remedial Asset Unit of Credit Risk Management.'"
+  },
+  {
+    id: "q121", number: 121, section: "5. Exposure Quality, Delinquency & Recovery",
+    question: "Under what circumstance may the bank consider granting a new facility to a borrower who had previously enjoyed a waiver?",
+    options: {
+      A: "If it is shown that customer has turned a new leaf",
+      B: "If customer brings biz to the bank",
+      C: "Where the customer has fully settled the previously granted waivers",
+      D: "It depends on the circumstances"
+    },
+    pdfAnswer: "C", confirmedAnswer: "C", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 8.3.2 (p. 198): 'New facility will only be granted to borrowers who have enjoyed prior waivers on full settlement of previously granted waivers' (Section 8.3.7 also notes exceptional MD approval)."
+  },
+  {
+    id: "q122", number: 122, section: "5. Exposure Quality, Delinquency & Recovery",
+    question: "All waivers of interest and charges shall require the approval of...",
+    options: { A: "The Board", B: "MCC", C: "GMD", D: "CBN" },
+    pdfAnswer: "C", confirmedAnswer: "C", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 8.3.2 (p. 198): 'All waivers of interest and charges shall require approval of the MD [GMD].'"
+  },
+  {
+    id: "q123", number: 123, section: "5. Exposure Quality, Delinquency & Recovery",
+    question: "Under what condition(s) will an exposure be recommended for write-off?",
+    options: {
+      A: "If continued contact with customer is impossible",
+      B: "If recovery cost is expected to be higher than the outstanding debt",
+      C: "If amount realized from realization of credit collateral security leaves a balance of the debt",
+      D: "If it is reasonably determined that no further recovery on the facility is possible",
+      E: "Any of the above"
+    },
+    pdfAnswer: "E", confirmedAnswer: "E", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 8.3.3 (p. 198): if either one or all of these four conditions apply, the nonperforming exposure shall be recommended for write-off."
+  },
+  {
+    id: "q124", number: 124, section: "5. Exposure Quality, Delinquency & Recovery",
+    question: "Under the CPG all credit facility write offs require approval by..?",
+    options: {
+      A: "The MCC",
+      B: "The Board of Directors",
+      C: "The Central Bank",
+      D: "The E.F.C.C."
+    },
+    pdfAnswer: "C", confirmedAnswer: "C", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 8.3.3 (p. 198): 'Write-offs require approval by the Board of Directors and the Central Bank, where relevant' (and Section 5.2.6.10 p. 61 requires CBN approval for all insider/related-party write-offs)."
+  },
+  {
+    id: "q125", number: 125, section: "5. Exposure Quality, Delinquency & Recovery",
+    question: "In case of erroneous interest or charges debited to a customer’s account, reversal may be approved by...",
+    options: {
+      A: "Group Head Operations",
+      B: "ED Operations",
+      C: "Head Credit Risk Management",
+      D: "GMD"
+    },
+    pdfAnswer: "D", confirmedAnswer: "D", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 8.3.4 (p. 199): 'Reversals of interest and charges shall be approved by the MD [GMD].'"
+  },
+
+  // ================= SECTION 6: POLICY GOVERNANCE, RISK PHILOSOPHY & LIMITS =================
+  {
+    id: "q126a", number: 126, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "Under the CPG, what is the primary reference document for creating & managing credit exposure?",
+    options: {
+      A: "Market Risk Policy",
+      B: "Environmental & Social Risk Policy",
+      C: "Country Risk Management Policy",
+      D: "Enterprise Risk Management Framework",
+      E: "None of the above"
+    },
+    pdfAnswer: "E", confirmedAnswer: "E", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 2.5 (p. 16): 'Access Bank’s Credit Risk Management Policy Guide [CPG] is the primary reference document for creating and managing exposures to credit risk in Access Bank'—hence 'None of the above'."
+  },
+  {
+    id: "q126b", number: "126 (ii)", section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "Under the CPG, which of the following statement is True?",
+    options: {
+      A: "The CPG is intended only for personnel involved in the creation & Management of credit exposure",
+      B: "All business units/ countries must fully comply with the provision of the CPG, whether or not their risks are specifically addressed by their policies.",
+      C: "All of the above"
+    },
+    pdfAnswer: "B", confirmedAnswer: "B", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 2.6 (p. 17) & 7.4 (p. 154): all business units and countries must comply with the CPG; countries may only create local procedures/policies for unaddressed local peculiarities with Group CRM endorsement and MD approval."
+  },
+  {
+    id: "q127", number: 127, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "Under the CPG, the Africa regional office of the credit risk Group reports to...",
+    options: {
+      A: "The GMD",
+      B: "The GDMD",
+      C: "The ED for rest of Africa",
+      D: "Head, Credit Risk Management in Head Office"
+    },
+    pdfAnswer: "D", confirmedAnswer: "D", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 2.6 (p. 17): all credit risk management issues emanating from subsidiaries/countries are referred to Head Office Credit Risk Management (headed by the CRO), which serves as the clearing house."
+  },
+  {
+    id: "q128", number: 128, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "Which one of the following is not a function of the MCC?",
+    options: {
+      A: "Approve Individual credit exposures in line with its approval limits",
+      B: "Agree on portfolio plan / strategy for the bank",
+      C: "Approve lending decisions & limit setting",
+      D: "Review credit policy recommendation for Board approval"
+    },
+    pdfAnswer: "C", confirmedAnswer: "C", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 4.2.1.2 (p. 38) vs 4.2.1.3 (p. 39–40): 'Approve lending decisions and limit setting' is a function of the Board Credit Committee (BCC), whereas A, B, and D are MCC functions."
+  },
+  {
+    id: "q129", number: 129, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "Whose responsibility is it to ensure the integrity of the credit process and proper documentation of the credit decision?",
+    options: {
+      A: "Credit Risk Management",
+      B: "Legal department",
+      C: "Relationship Management",
+      D: "Any of the above."
+    },
+    pdfAnswer: "C", confirmedAnswer: "C", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 6.2.10.3 (p. 115): 'It is the responsibility of the Relationship Manager/Originating Officer to ensure the integrity of the credit process and the proper documentation of the credit decision.'"
+  },
+  {
+    id: "q130", number: 130, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "The policy document sets out a framework for:",
+    options: {
+      A: "The consistent management of Credit Risk",
+      B: "Identifying opportunities",
+      C: "Accessing Risks",
+      D: "Minimizing cost of credit"
+    },
+    pdfAnswer: "A", confirmedAnswer: "A", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 2.5 (p. 16): 'This document sets out a framework for the consistent management of Credit Risk at Access Bank Plc.'"
+  },
+  {
+    id: "q131", number: 131, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "The policy is derived from:",
+    options: {
+      A: "Leading international banks",
+      B: "The Bank’s Enterprise Risk Management Frameworks",
+      C: "The Central Bank of Nigeria",
+      D: "The Nigerian Deposit Insurance Corporation"
+    },
+    pdfAnswer: "B", confirmedAnswer: "B", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 2.5 (p. 16): 'It derives from the Bank’s Enterprise Risk Management (ERM) Framework...'"
+  },
+  {
+    id: "q132", number: 132, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "The Enterprise Risk Management Framework represent the following except:",
+    options: {
+      A: "A structured approach to identifying opportunities",
+      B: "Assessing the risk inherent in these opportunities",
+      C: "Monitoring and reporting of demand deposits",
+      D: "Managing these risks proactively in a cost effective manner"
+    },
+    pdfAnswer: "C", confirmedAnswer: "C", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 2.5 (p. 16): the ERM Framework represents identifying opportunities, assessing inherent risks, and managing those risks proactively in a cost-effective manner—not monitoring demand deposits."
+  },
+  {
+    id: "q133", number: 133, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "The manual outlines the general policies and procedures’ framework for credit risk management in the bank and incorporates provisions for:",
+    options: {
+      A: "Marketing and risk analysis",
+      B: "Approval and administration of risk exposure",
+      C: "Monitoring and reporting of risk exposure",
+      D: "All of the above."
+    },
+    pdfAnswer: "D", confirmedAnswer: "D", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 2.5 (p. 16) & Section 6 (p. 76): the CPG covers the entire credit lifecycle from origination/analysis and approval to administration, monitoring, control, and reporting."
+  },
+  {
+    id: "q134", number: 134, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "The credit risk management policy manual is designed for the following except:",
+    options: {
+      A: "Structuralize credit policies for the bank, giving clients clear and consistent direction for the creation of risk exposure across all asset creating business units.",
+      B: "Provide a comprehensive guide and framework in creating and managing risk assets.",
+      C: "Provide a framework for the on-going maintenance of the bank’s risk management policies and processes",
+      D: "Prudent management of decline in credit quality."
+    },
+    pdfAnswer: "A", confirmedAnswer: "A", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 2.5 (p. 16): the CPG standardizes credit risk policies to give **employees** (not 'clients') clear and consistent direction for creating credit exposures."
+  },
+  {
+    id: "q135", number: 135, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "To ensure that the overall approach to creating and managing risk assets remains relevant and responsive to environment changes, the risk management policies will:",
+    options: {
+      A: "Be reviewed on an on-going basis",
+      B: "Be appraised every 5 years",
+      C: "Undergo assessment every quarter",
+      D: "Be evaluated every year",
+      E: "All of the above"
+    },
+    pdfAnswer: "A", confirmedAnswer: "A", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 2.7 (p. 17): 'It is expected that the credit risk management policies will be reviewed on an ongoing basis (at least on an annual basis)...'"
+  },
+  {
+    id: "q136", number: 136, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "The policy manual is intended for:",
+    options: {
+      A: "Entry level personnel",
+      B: "Relationship Managers",
+      C: "All personnel involved in the creation and management of credit exposure",
+      D: "Management personnel involved in the creation and management of credit exposure",
+      E: "All of the above"
+    },
+    pdfAnswer: "E", confirmedAnswer: "E", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 1.1 (p. 12) & 2.8 (p. 18): all personnel involved in credit creation, processing, availment, monitoring, control, and recovery must acquaint themselves with and apply the CPG."
+  },
+  {
+    id: "q137", number: 137, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "Access Bank’s risk management policies comprise the following except:",
+    options: { A: "Policies", B: "Standards", C: "Procedures", D: "Structures" },
+    pdfAnswer: "D", confirmedAnswer: "D", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 4.2.2.1 (p. 42): risk management policy documents comprise credit risk policies, standards, procedures, and guidelines (organizational structures are separate)."
+  },
+  {
+    id: "q138", number: 138, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "Proposals for addition to or modification of policy statements and procedures or any section of this manual will be presented to:",
+    options: {
+      A: "Head, Human Capital",
+      B: "Management Credit Committee",
+      C: "Board of Directors",
+      D: "The Head, Credit Risk Management"
+    },
+    pdfAnswer: "D", confirmedAnswer: "D", policyUpdated: true,
+    reason: "Test PDF marks D (Head, Credit Risk Management). In July 2023 CPG Section 2.8 (p. 18), proposals are presented in writing to the Head, Risk Quality Assurance (within Risk Management) for evaluation before MCC/BCC/Board approval."
+  },
+  {
+    id: "q139", number: 139, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "According to the Bank’s Risk Management Philosophy, the Bank “considers risk management philosophy and culture as the set of shared beliefs, values, attitudes and ______________ characterizing how the Bank considers risk in everything it does, from strategy development and implementation to its day-to-day activities”.",
+    options: { A: "Culture", B: "Psychology", C: "Practices", D: "Expectation" },
+    pdfAnswer: "C", confirmedAnswer: "C", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 3.2 (p. 19): '...the set of shared beliefs, values, attitudes and practices characterizing how the Bank considers risk in everything it does...'"
+  },
+  {
+    id: "q140", number: 140, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "The Bank’s Risk Management philosophy is that ________________ and _________________ risk attitude will ensure sustainable growth in shareholder value and reputation.",
+    options: {
+      A: "Aggressive and prudential",
+      B: "Moderate and guarded",
+      C: "Restrained and reasonable",
+      D: "Extreme and temperate"
+    },
+    pdfAnswer: "B", confirmedAnswer: "B", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 3.2 (p. 19): 'the Bank’s Risk Management philosophy is that moderate and guarded risk attitude will ensure sustainable growth in shareholder value and reputation.'"
+  },
+  {
+    id: "q141", number: 141, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "The following are all guiding principles for the Bank’s risk culture except: Management and staff shall:",
+    options: {
+      A: "Consider all forms of risk in decision-making",
+      B: "Create and evaluate business-unit and Bank-wide risk profile to consider what is best for their individual business units/departments regardless of what is best for the Bank as a whole",
+      C: "Adopt a portfolio view of risk in addition to understanding individual risk elements",
+      D: "Retain ownership and accountability for risk and risk management at the business unit or other point of influence level"
+    },
+    pdfAnswer: "B", confirmedAnswer: "B", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 3.2 (p. 20): staff must consider what is best for their individual business units/departments AND what is best for the Bank as a whole—never 'regardless of what is best for the Bank as a whole'."
+  },
+  {
+    id: "q142", number: 142, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "The enterprise risk management is:",
+    options: { A: "Mandatory", B: "Optional", C: "Discretionary", D: "Fixed" },
+    pdfAnswer: "A", confirmedAnswer: "A", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 3.2 (p. 20): 'Accept that enterprise risk management is mandatory, not optional.'"
+  },
+  {
+    id: "q143", number: 143, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "Risk management is the responsibility of:",
+    options: {
+      A: "Management Credit Committee",
+      B: "Risk Officer’s",
+      C: "Relationship Manager’s",
+      D: "All of the above"
+    },
+    pdfAnswer: "D", confirmedAnswer: "D", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 3.2 (p. 20) & 3.3 (p. 21): 'Risk management is a shared responsibility' across MCC, Risk Officers, and Relationship Managers."
+  },
+  {
+    id: "q144", number: 144, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "________________ attention shall be paid to quantifiable and non-quantifiable risks.",
+    options: { A: "Different", B: "Equal", C: "Fastidious", D: "Particular" },
+    pdfAnswer: "B", confirmedAnswer: "B", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 3.2 (p. 20): 'Equal attention shall be paid to both quantifiable and non-quantifiable risks.'"
+  },
+  {
+    id: "q145", number: 145, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "Before granting credit to an individual or sole proprietorship you must do all the following except:",
+    options: {
+      A: "Have a personal relationship with the client.",
+      B: "Have a complete and accurate picture of their financial position.",
+      C: "Independent check of their sources of income.",
+      D: "Interviews and personal visits to their place of business."
+    },
+    pdfAnswer: "A", confirmedAnswer: "A", policyUpdated: false,
+    reason: "Confirmed by CPG credit underwriting and conflict-of-interest principles (Section 3.3 p. 21, Section 6.2.4 p. 100): lending relies on objective financial checks, independent verification, and site visits—not personal relationships."
+  },
+  {
+    id: "q146", number: 146, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "Individuals or business credit must be secured by all the following except:",
+    options: {
+      A: "Tangible, marketable collateral that has a market value",
+      B: "Collateral that are easy to check and easy to dispose off.",
+      C: "Collateral that is in the possession of, or pledged to the Bank",
+      D: "Relevant past history with the Bank"
+    },
+    pdfAnswer: "D", confirmedAnswer: "D", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 7.7.2.1 (p. 160): eligible collateral must be legally enforceable, marketable, liquid, and under bank custody/charge. Past history is an assessment criterion, not security/collateral."
+  },
+  {
+    id: "q147", number: 147, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "Unsecured loans to individuals or organisation, other than to members of staff of the Bank, shall require:",
+    options: {
+      A: "Tangible, marketable collateral that has a market value",
+      B: "Collateral that are easy to check and easy to dispose off.",
+      C: "Collateral that is in the possession of, or pledged to the Bank",
+      D: "GMD/GDMD’s approval irrespective of the amount involved (in addition to other approvals that may be required)."
+    },
+    pdfAnswer: "D", confirmedAnswer: "D", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 5.2.4 (p. 52): exceptional or unsecured credit extensions ('Policy Loans') must be approved by the MD irrespective of the amount and tenor (plus MCC/BCC/Board where required by the grid)."
+  },
+  {
+    id: "q148", number: 148, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "Which of the following is not a type of Credit Exposures?",
+    options: {
+      A: "Legal Commitments",
+      B: "Term loan",
+      C: "Unadvised Facility",
+      D: "Advised Facility"
+    },
+    pdfAnswer: "A", confirmedAnswer: "A", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 3.6 & 5.2.8–5.2.9 (p. 28, 63): Term loans, Advised Facilities, and Unadvised Facilities are credit facility types; 'Legal Commitments' refers to the binding Offer Letter mechanism."
+  },
+  {
+    id: "q149", number: 149, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "A credit extension made known to the borrower and to which the Bank is committed (As long as the borrower fulfils prior conditions) is………….",
+    options: {
+      A: "An unadvised facility",
+      B: "An overdraft facility",
+      C: "A known facility",
+      D: "An advised facility"
+    },
+    pdfAnswer: "D", confirmedAnswer: "D", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 5.2.8 (p. 63): 'A credit facility made known to the customer in writing through an Offer Letter is an advised facility.'"
+  },
+  {
+    id: "q150", number: 150, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "Acceptance of an advised credit by a corporate client must be supported by a…………………., among other requirements of the facility terms.",
+    options: {
+      A: "Board Resolution",
+      B: "Mandate",
+      C: "Memo and Article",
+      D: "All of the above"
+    },
+    pdfAnswer: "A", confirmedAnswer: "A", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 5.2.8 (p. 63): 'For limited liability companies, Customer's acceptance of an advised facility must be supported by a Board Resolution.'"
+  },
+  {
+    id: "q151", number: 151, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "The tenor of revolving credits must not exceed:",
+    options: { A: "1 year", B: "2 years", C: "3 years", D: "5 years" },
+    pdfAnswer: "C", confirmedAnswer: "C", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 3.6.2 (p. 28): 'The tenor of revolving credit must not exceed 3 years.'"
+  },
+  {
+    id: "q152", number: 152, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "To manage the Bank’s exposure effectively, an Account Officer may choose not to advise the full amount of the facility approved and available for a client. This may be done for one of the following reasons:",
+    options: {
+      A: "To restrict response to emergency needs for additional lines",
+      B: "To give a client with a track record of overtrading or who is constantly exceeding the authorized limits free reign",
+      C: "To enable an Account Officer distance himself from a new client before committing the Bank to the client extensively",
+      D: "As a marketing tool The Account Officer shall exercise their discretion and allow the client to draw on the unadvised line to the extent they consider prudent from time to time. These drawings must be based on approval limit and conform to current guidelines"
+    },
+    pdfAnswer: "D", confirmedAnswer: "D", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 5.2.7 (p. 62) & Section 5.2.9 (p. 63): unadvised/guidance lines allow officers (in conjunction with CRM and within guidelines/limits) to prudently accommodate temporary needs without disclosing the full buffer upfront."
+  },
+  {
+    id: "q153", number: 153, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "An Overdraft (OD) is a line of credit that allows a customer write cheque for ……………… the actual balance on the account with a finance charge on the excess.",
+    options: { A: "exactly", B: "less than", C: "more than", D: "none of the above" },
+    pdfAnswer: "C", confirmedAnswer: "C", policyUpdated: false,
+    reason: "Confirmed by standard banking practice and July 2023 CPG Section 3.6.3 (p. 29): an overdraft allows drawings above ('more than') the actual credit balance up to the approved working capital limit."
+  },
+  {
+    id: "q154", number: 154, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "Ideally, the use of an OD should be restricted to:",
+    options: {
+      A: "Working capital requirements",
+      B: "Bridge any funding gap",
+      C: "Meeting urgent financing needs",
+      D: "Any of the above"
+    },
+    pdfAnswer: "A", confirmedAnswer: "A", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 3.6.3 (p. 29): 'Overdraft facilities shall be provided to cover the working capital requirements of a business...'"
+  },
+  {
+    id: "q155", number: 155, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "It is imperative for an account officer to study the client’s business and satisfy himself as to which of the following:",
+    options: {
+      A: "The reasonableness of the overdraft amount required",
+      B: "The usage of the facility matching the client’s business cycle",
+      C: "The client’s profits being able to absorb the interest payable by carefully assessing its profitability",
+      D: "All of the above"
+    },
+    pdfAnswer: "D", confirmedAnswer: "D", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 3.6.3 (p. 29): key overdraft considerations include business profitability, ability to complete the asset conversion cycle, and exposures to other lenders."
+  },
+  {
+    id: "q156", number: 156, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "For customers wishing to draw against confirmed drafts (“DAU/D or DAUE”), the facility shall be approved for:",
+    options: {
+      A: "Not more than 1 year",
+      B: "The tenor the draft is in clearing",
+      C: "30 years",
+      D: "90 years"
+    },
+    pdfAnswer: "B", confirmedAnswer: "B", policyUpdated: false,
+    reason: "Confirmed by CPG DAUE/DAUD policy (also Q384): Drawings Against Uncleared Drafts/Effects are strictly limited to the applicable clearing period of the draft/cheque."
+  },
+  {
+    id: "q157", number: 157, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "The tenor of the Revolving Credit must not exceed…………….. The facility should be made available only to clients in more stable industries and who have strong financial planning systems. Draw down can be via Promissory Notes.",
+    options: { A: "180 days", B: "Three years", C: "Five years", D: "60 days" },
+    pdfAnswer: "B", confirmedAnswer: "B", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 3.6.2 (p. 28): 'The tenor of revolving credit must not exceed 3 years. Qualification for revolving credit facilities shall be limited to customers with established businesses in stable industries...'"
+  },
+  {
+    id: "q158", number: 158, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "Warehouse Financing is best suited where:",
+    options: {
+      A: "The items financed is a fast moving consumer good",
+      B: "Maximum tenor is 12 months",
+      C: "Forced sale value of goods adequate to cover exposure",
+      D: "All of the above"
+    },
+    pdfAnswer: "D", confirmedAnswer: "D", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 3.6.5 (p. 30): warehouse financing requires FMCGs, a maximum tenor of 12 months, and forced sale value adequate to cover exposure at all times."
+  },
+  {
+    id: "q159", number: 159, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "Where a warehouse financing facility is granted which of the following is necessary to be done:",
+    options: {
+      A: "Periodic stock taking is required to verify quantity and quality",
+      B: "Release from stock should be on FIFO basis",
+      C: "Bank takes physical control of the goods",
+      D: "All of the above"
+    },
+    pdfAnswer: "D", confirmedAnswer: "D", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 3.6.5 (p. 30): all three controls—physical control via an approved warehousing agent, FIFO release, and periodic stock taking—are mandatory."
+  },
+  {
+    id: "q160", number: 160, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "What is the maximum tenure of a time loan?",
+    options: {
+      A: "One year or less",
+      B: "More than 1 year but less than 2 years",
+      C: "Not more than 2 years",
+      D: "More than 2 years but definitely not more than 3 years"
+    },
+    pdfAnswer: "A", confirmedAnswer: "A", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 3.6.1 (p. 28): 'A time loan is usually for tenors of one year or less, while a term loan is for tenors longer than one year.'"
+  },
+  {
+    id: "q161", number: 161, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "What is the maximum tenor of a term loan?",
+    options: { A: "7 years", B: "8 years", C: "9 years", D: "10 years" },
+    pdfAnswer: "A", confirmedAnswer: "A", policyUpdated: false,
+    reason: "Confirmed in legacy CPG (p. 42) and July 2023 CPG Section 6.1.5 RAC (p. 84 & 88): maximum general corporate tenor is 7 years for Tier I (5 years Tier II, 3 years Tier III); maturities beyond 7 years are generally discouraged outside specialized lending."
+  },
+  {
+    id: "q162", number: 162, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "Where a financing request or risk is too large for one Bank, two or more Banks may jointly provide financing. The Bank shall be willing to participate in Syndications led by other Banks subject to:",
+    options: {
+      A: "The percentage contribution of the bank",
+      B: "Syndicated facility being subject to the same high standards of credit analysis, documentation, etc",
+      C: "Adequate security",
+      D: "All of the above"
+    },
+    pdfAnswer: "B", confirmedAnswer: "B", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 6.2.6.2 (p. 105): 'Bank will exercise its regular due diligence process and follow its normal credit risk measurement and administration process while appraising the deal irrespective of the exposure size.'"
+  },
+  {
+    id: "q163", number: 163, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "Under what condition will the Bank assume lead roles in syndication?",
+    options: {
+      A: "Where the customer is well known to it",
+      B: "Where the Bank is providing more than 50% of fund",
+      C: "Where the Bank has the expertise and capacity to manage the syndication fully",
+      D: "All of the above"
+    },
+    pdfAnswer: "C", confirmedAnswer: "C", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 6.2.6.2 (p. 105): 'Access Bank will only assume lead roles in syndications for which it has the expertise and capacity... to manage fully.'"
+  },
+  {
+    id: "q164", number: 164, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "Policy Loans: These are exceptional or unsecured credit extensions to certain companies and/or individual having special relationships with the Bank, some of which are already subject to certain restrictions by law except:",
+    options: {
+      A: "Unsecured credit to Bank Directors, to companies where Bank Directors are also Directors, or companies owned or controlled by close associates",
+      B: "or relatives of Directors of the Bank. Such loans must be mentioned at Board meetings for ratification.",
+      C: "Politically sensitive credits granted because of the privilege position of an obligor or guarantor or the nature of the project.",
+      D: "Unsecured credit to executives of client-companies, executives of other Banks or highly connected individuals in business or government circles.",
+      E: "Loans to staff of the bank"
+    },
+    pdfAnswer: "E", confirmedAnswer: "E", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 5.2.4 (p. 52) vs Section 3.6.6 (p. 30): A–D describe Policy Loans, whereas Loans to Staff are governed separately under the Staff Loan Policy."
+  },
+  {
+    id: "q165", number: 165, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "Agricultural Loans: The appraisal of proposals shall take account of:",
+    options: {
+      A: "Vulnerability to weather, pest, disease etc",
+      B: "Specialized skills are required for appraisal of such loan extension",
+      C: "Long maturing period of certain agricultural products",
+      D: "All of the above"
+    },
+    pdfAnswer: "D", confirmedAnswer: "D", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 10.3 (p. 221): agricultural loans are complex and high risk due to weather/pests/disease, require specialist appraisal skills, and involve long maturity/moratorium periods."
+  },
+  {
+    id: "q166", number: 166, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "The Bank may extend credit for specific agricultural ventures provided that:",
+    options: {
+      A: "It is for the production of maize, rice & Soya beans",
+      B: "It is for animal husbandry including poultry & fish farming",
+      C: "It is for production of cash crops like rubber, cocoa, tea, etc",
+      D: "The bank receives acceptable guarantees from public, private sources external to the project"
+    },
+    pdfAnswer: "D", confirmedAnswer: "D", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 10.3 (p. 221): 'special efforts should be made to obtain acceptable guarantees from public or private sources external to the project and independent of the project cash flows.'"
+  },
+  {
+    id: "q167", number: 167, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "Due to the long maturity period of tree crops, the long moratorium specified by the Government for some projects, and the hazards of the environment, what is the maximum tenor that the bank may consider for an Agricultural loan?",
+    options: { A: "5 years", B: "6 years", C: "7 years", D: "8 years" },
+    pdfAnswer: "D", confirmedAnswer: "D", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 10.3 (p. 221): 'tenors of 8 years or more may be allowed for tree crops.'"
+  },
+  {
+    id: "q168", number: 168, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "Advance Payment, Bid Bonds and Guarantees should contain all of the following elements except:",
+    options: {
+      A: "The Bank’s undertaking must contain a specific expiration date or a defined term.",
+      B: "The Bank’s undertaking must be limited to a stated amount",
+      C: "The Bank’s obligation to pay must arise upon the fulfillment of",
+      D: "certain specified conditions.",
+      E: "The Bank may not charge fee for its issuance"
+    },
+    pdfAnswer: "E", confirmedAnswer: "E", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 3.6.12 (p. 34): bonds/guarantees must contain an expiration date/term, stated amount limit, and payment upon fulfillment of specified conditions (options C & D form one split sentence in the test PDF). Fee waivers are not mandated—E is false."
+  },
+  {
+    id: "q169", number: 169, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "Local Placing & Taking Lines: What is the maximum tenor for placements with approved banks?",
+    options: { A: "30 days", B: "60 days", C: "90 days", D: "360 days" },
+    pdfAnswer: "D", confirmedAnswer: "D", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 3.6.7 (p. 30): 'In general, placements should be for tenors of less than 1 year [360 days].'"
+  },
+  {
+    id: "q170", number: 170, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "What is the nature of the limit that the CPG imposes on the bank concerning takings from other bank?",
+    options: { A: "None", B: "Very strict", C: "Very liberal", D: "Conservative" },
+    pdfAnswer: "A", confirmedAnswer: "A", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 3.6.7 (p. 30): 'While there are no limits on takings from other banks, care should be taken to avoid any concentration risks.'"
+  },
+  {
+    id: "q171", number: 171, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "Armament Loans & Gambling Loans: Access Bank policy will be not to finance such loans in any form. What exceptions, if any, exist in the CPG?",
+    options: {
+      A: "MCC approval is sufficient",
+      B: "Board credit committee may approve",
+      C: "GMD/GDMD may approve",
+      D: "The Board of Directors must approve"
+    },
+    pdfAnswer: "D", confirmedAnswer: "D", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 5.2.3 Restricted List (p. 52): 'Approval of the Board of Directors is required for any loans to these sectors' (note: Gambling is also listed under Negative List 5.2.2 p. 51 and Non-Target Market 6.1.3 p. 80)."
+  },
+  {
+    id: "q172", number: 172, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "One Obligor Concept: Section 20 (1a) of BOFID 1991 states that a Bank shall not grant more than ___ of its shareholders’ funds unimpaired by losses to a company, its subsidiaries and associates.",
+    options: { A: "35%", B: "25%", C: "20%", D: "15%" },
+    pdfAnswer: "C", confirmedAnswer: "C", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 5.3.2 (p. 65) under Section 19 (1a) of BOFIA 2020 as amended: a Bank shall not grant more than 20% of its shareholders' funds unimpaired by losses to a single obligor/group."
+  },
+  {
+    id: "q173", number: 173, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "The concept of one obligor is taken further to include any company belonging to a group whose management are linked by virtue of their related ownership structure and in particular, where the fortune of one entity can readily pass to the other.",
+    options: { A: "True", B: "False", C: "Maybe" },
+    pdfAnswer: "A", confirmedAnswer: "A", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 5.3.2 (p. 65): Access Bank extends the one-obligor concept to any group companies with strongly linked management/ownership where one entity's business fortune affects the other."
+  },
+  {
+    id: "q174", number: 174, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "It shall be the responsibility of the Relationship Manager to determine whether or not related company obligations shall be aggregated.",
+    options: { A: "True", B: "False", C: "Maybe" },
+    pdfAnswer: "A", confirmedAnswer: "B", policyUpdated: true,
+    reason: "Updated in July 2023 CPG Section 5.3.2 (p. 66): 'It shall be the responsibility of the Approving Officers [not Relationship Manager] to determine whether related company obligations shall be aggregated, and the basis for their decision shall be documented.'"
+  },
+  {
+    id: "q175", number: 175, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "As a guide, the term ‘One-obligor’ to a borrower includes: All subsidiaries owned at least 50%; such interest to be an aggregate of both direct and indirect shareholdings.",
+    options: { A: "True", B: "False", C: "Maybe" },
+    pdfAnswer: "A", confirmedAnswer: "A", policyUpdated: false,
+    reason: "Confirmed verbatim in July 2023 CPG Section 5.3.2 (p. 66)."
+  },
+  {
+    id: "q176", number: 176, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "Any less than 50% owned affiliate where the borrower exercises management control. Also where, in the opinion of the lending officer, the commercial fortunes of the affiliate are strongly influenced by the borrower.",
+    options: { A: "True", B: "False", C: "Maybe" },
+    pdfAnswer: "A", confirmedAnswer: "A", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 5.3.2 (p. 66): included under One Obligor where the borrower exercises management control or strongly influences the affiliate's commercial fortunes."
+  },
+  {
+    id: "q177", number: 177, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "Any obligor related to the borrower as a result of guarantees, endorsements, or other similar arrangements in favor of the Bank.",
+    options: { A: "True", B: "False", C: "Maybe" },
+    pdfAnswer: "A", confirmedAnswer: "A", policyUpdated: false,
+    reason: "Confirmed verbatim in July 2023 CPG Section 5.3.2 (p. 66)."
+  },
+  {
+    id: "q178", number: 178, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "All obligors under common ownership or control of a corporation or individual.",
+    options: { A: "True", B: "False", C: "Maybe" },
+    pdfAnswer: "A", confirmedAnswer: "A", policyUpdated: false,
+    reason: "Confirmed verbatim in July 2023 CPG Section 5.3.2 (p. 66)."
+  },
+  {
+    id: "q179", number: 179, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "What is the current approval limit for Executive Directors (Ex. Directors)?",
+    options: { A: "75mm", B: "150mm", C: "200mm", D: "500mm", E: "6bn", F: "above 6bn" },
+    pdfAnswer: "A", confirmedAnswer: "A", policyUpdated: true,
+    reason: "Legacy test PDF marks A (N75m). In the July 2023 CPG Approval Grid (p. 119 GROUP EXCO LIMITS), Executive Director limits are updated to N200m (New Standard Grade), N250m (New Investment Grade), and N300m (Renewal)."
+  },
+  {
+    id: "q180", number: 180, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "What is the current approval limit for Group Deputy Managing Director (DMD)?",
+    options: { A: "75mm", B: "150mm", C: "200mm", D: "500mm", E: "6bn", F: "above 6bn" },
+    pdfAnswer: "B", confirmedAnswer: "B", policyUpdated: true,
+    reason: "Legacy test PDF marks B (N150m). In the July 2023 CPG Approval Grid (p. 119 GROUP EXCO LIMITS), Deputy Managing Director limits are updated to N600m (New Standard Grade), N700m (New Investment Grade), and N800m (Renewal)."
+  },
+  {
+    id: "q181", number: 181, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "What is the current approval limit for Group Managing Director (MD/CEO)?",
+    options: { A: "75mm", B: "150mm", C: "200mm", D: "500mm", E: "6bn", F: "above 6bn" },
+    pdfAnswer: "C", confirmedAnswer: "C", policyUpdated: true,
+    reason: "Legacy test PDF marks C (N200m). In the July 2023 CPG Approval Grid (p. 119 GROUP EXCO LIMITS), Managing Director/CEO limits are updated to N800m (New Standard Grade), N900m (New Investment Grade), and N1,000m / N1bn (Renewal)."
+  },
+  {
+    id: "q182", number: 182, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "What is the current approval limit for Management Credit Committee (MCC)?",
+    options: { A: "75mm", B: "150mm", C: "200mm", D: "500mm", E: "6bn", F: "above 6bn" },
+    pdfAnswer: "D", confirmedAnswer: "D", policyUpdated: true,
+    reason: "Legacy test PDF marks D (N500m). In the July 2023 CPG Approval Grid (p. 119), MCC limits are risk-rating-tiered: Rating 1 = N40bn, 2+ = N20bn, 2 = N10bn, 2- = N5bn, 3+ = N4bn, 3 = N3bn, 3- = N2bn, 4 = Above N0.1bn."
+  },
+  {
+    id: "q183", number: 183, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "What is the current approval limit for Board Credit Committee (BCC)?",
+    options: { A: "75mm", B: "150mm", C: "200mm", D: "500mm", E: "6bn", F: "above 6bn" },
+    pdfAnswer: "E", confirmedAnswer: "E", policyUpdated: true,
+    reason: "Legacy test PDF marks E (N6bn). In the July 2023 CPG Approval Grid (p. 119), BCC limits are risk-rating-tiered: Rating 1 = N60bn, 2+ = N40bn, 2 = N20bn, 2- = N15bn, 3+ = N10bn, 3 = N10bn, 3- = N5bn."
+  },
+  {
+    id: "q184", number: 184, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "What is the current approval limit for Board of Directors (BOD)?",
+    options: { A: "75mm", B: "150mm", C: "200mm", D: "500mm", E: "6bn", F: "above 6bn" },
+    pdfAnswer: "F", confirmedAnswer: "F", policyUpdated: true,
+    reason: "Legacy test PDF marks F (above N6bn). In the July 2023 CPG Approval Grid (p. 119), the Board of Directors approves credits above BCC limits up to the statutory Legal Lending Limit (20% of Shareholders' Funds unimpaired by losses)."
+  },
+  {
+    id: "q185", number: 185, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "There is no limit to the amount of credit which may be approved by the Board of directors provided the credit conforms to the CPG and statutory lending limit.",
+    options: { A: "True", B: "False", C: "Maybe" },
+    pdfAnswer: "A", confirmedAnswer: "A", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 4.2.1.1 (p. 37) & Approval Grid (p. 119): the Board is the highest credit approval authority and approves up to the statutory Legal Lending Limit."
+  },
+  {
+    id: "q186", number: 186, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "The Management Credit Committee is responsible for reviewing and approving all credits that are above the level of the managing Director i.e. the committee shall review and approve extensions of credit, including one-obligor commitments, that exceed N15 million but lower than N20 million.",
+    options: { A: "True", B: "False", C: "May be" },
+    pdfAnswer: "B", confirmedAnswer: "B", policyUpdated: false,
+    reason: "Confirmed False in July 2023 CPG Section 6.2.10.5 (p. 117) & Approval Grid (p. 119): MCC considers proposals above the MD's limit (which is N800m–N1bn, and MCC approves up to N40bn depending on risk rating—not N15m–N20m)."
+  },
+  {
+    id: "q187", number: 187, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "The Management Credit Committee shall meet at least once a month.",
+    options: { A: "True", B: "False", C: "Maybe" },
+    pdfAnswer: "B", confirmedAnswer: "B", policyUpdated: false,
+    reason: "Confirmed False in July 2023 CPG Section 4.2.1.4 (p. 41): MCC meets at least once a year for policy review/direction setting and **bi-weekly** to review and consider credit facility requests."
+  },
+  {
+    id: "q188", number: 188, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "For a MCC meeting to be valid, the Chairman or the Vice Chairman must be present to preside over the meeting. Where either of them will not be available for a meeting, they may delegate any member of the Committee to serve as Chairman. The Chairman or Vice Chairman, the Secretary and at least 2 other members shall form a quorum.",
+    options: { A: "True", B: "False", C: "May be" },
+    pdfAnswer: "B", confirmedAnswer: "B", policyUpdated: false,
+    reason: "Confirmed False in July 2023 CPG Section 4.2.1.4 (p. 41): a valid MCC quorum requires the Chairman or Vice Chairman, the Secretary, a Legal Department representative, at least two other Group/Zonal/Sector Heads not below AGM level, AND a Group Head/Head of Risk in CRM."
+  },
+  {
+    id: "q189", number: 189, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "However in the absence of the Group Managing Director, The GDMD automatically assumes the lending limit of the Group Managing Director.",
+    options: { A: "True", B: "False", C: "May be" },
+    pdfAnswer: "B", confirmedAnswer: "B", policyUpdated: false,
+    reason: "Confirmed False in July 2023 CPG Section 2.8.1 (p. 18): delegation of approval authority is never automatic; any approval by a designee must be in writing stating the period covered and any restrictions."
+  },
+  {
+    id: "q190", number: 190, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "Recommendation and approval of facilities shall be by a minimum of ___ Credit Officers, at least one of which must have the authority to approve the recommended amount.",
+    options: { A: "2", B: "3", C: "4", D: "5" },
+    pdfAnswer: "B", confirmedAnswer: "B", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 6.2.10.4.2 (p. 116): 'All extensions of credit or Individual/Business Credit transactions shall require involvement of a minimum of three (3) bank officers whose positions involve responsibility for credit creation.'"
+  },
+  {
+    id: "q191", number: 191, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "The bank’s pricing strategy shall be based on the following except:",
+    options: {
+      A: "Cost of funds",
+      B: "Cost of administering and servicing the relationship",
+      C: "Risk and return preference",
+      D: "Customers ability to pay"
+    },
+    pdfAnswer: "D", confirmedAnswer: "D", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 6.2.8.7 (p. 110): Risk Based Pricing incorporates Funding Rate (cost of funds), Direct/Indirect Cost of Operations, and Premiums for Expected and Unexpected Loss—not customer's ability to pay."
+  },
+  {
+    id: "q192", number: 192, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "Which of the following is not a consideration in ascertaining the margins to be applied in estimating lending rate:",
+    options: {
+      A: "Desired profitability of target market segment",
+      B: "Desired profitability per customer",
+      C: "Lending rates of peer banks",
+      D: "Size of the customer"
+    },
+    pdfAnswer: "D", confirmedAnswer: "D", policyUpdated: false,
+    reason: "Confirmed by CPG pricing rules (and Section 6.2.8.7 p. 110): customer size is not a direct factor in setting lending margins."
+  },
+  {
+    id: "q193", number: 193, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "What is the purpose of risk management policies?",
+    options: {
+      A: "To support the Bank’s business strategies",
+      B: "To ensure the achievement of the bank’s overall corporate goals and objectives",
+      C: "All of the above",
+      D: "None of the above"
+    },
+    pdfAnswer: "D", confirmedAnswer: "C", policyUpdated: true,
+    reason: "The test PDF marks D ('None of the above'), which contradicts the policy text. July 2023 CPG Section 3.6 (p. 27) & Section 2.2 (p. 15) state that risk management policies are specifically defined to support the bank's business strategies and achieve its overall corporate goals and objectives (All of the above)."
+  },
+  {
+    id: "q194", number: 194, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "Risk management policies may play a role in ensuring optimal customer satisfaction while maintaining a sound risk asset portfolio.",
+    options: { A: "True", B: "False", C: "Maybe" },
+    pdfAnswer: "A", confirmedAnswer: "A", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 2.2 (p. 15) & Section 4.2.3.1 (p. 49): sound credit policies balance high-quality risk assets with timely service delivery meeting/exceeding customer expectations."
+  },
+  {
+    id: "q195", number: 195, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "Which one of the following does not form a critical part of the Bank’s risk management policy?",
+    options: {
+      A: "Management policies",
+      B: "Performance standards",
+      C: "Procedures",
+      D: "None of the above"
+    },
+    pdfAnswer: "D", confirmedAnswer: "D", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 4.2.2.1 (p. 42) & 2.5 (p. 16): policies, standards, and procedures all form critical parts of the risk management policy framework."
+  },
+  {
+    id: "q196", number: 196, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "The risk management policies and procedures of the bank are articulated mainly by:",
+    options: {
+      A: "The Board of Directors",
+      B: "Management credit committee",
+      C: "Credit Risk Management",
+      D: "Relationship Management"
+    },
+    pdfAnswer: "D", confirmedAnswer: "C", policyUpdated: true,
+    reason: "The test PDF mistakenly marks D (Relationship Management). July 2023 CPG Section 2.6 (p. 17) explicitly states: 'Risk management policies and procedures are articulated by the Risk and Management Control function [Credit Risk Management] of the bank.'"
+  },
+  {
+    id: "q197", number: 197, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "According to the CPG, the credit Risk Group of the bank is presently made up of how many divisions?",
+    options: { A: "2", B: "3", C: "4", D: "5" },
+    pdfAnswer: "A", confirmedAnswer: "A", policyUpdated: true,
+    reason: "The legacy test PDF marks A (2 divisions). Note: In the July 2023 CPG Section 4.2.2 (p. 43–48), Credit Risk Management encompasses 8 specialized units (Credit Risk Review, Credit Admin & Documentation, Credit Portfolio Management, Loan Monitoring, Remedial Assets Management, Legal, Project Monitoring, On-lending Schemes RM, and ESRM)."
+  },
+  {
+    id: "q198", number: 198, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "Where will all issues regarding credit risk management emanating from or covering the bank's branches in countries other than Nigeria be treated?",
+    options: {
+      A: "Head office",
+      B: "Country office",
+      C: "Africa regional office",
+      D: "Appropriate regional office"
+    },
+    pdfAnswer: "A", confirmedAnswer: "A", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 2.6 (p. 17): 'All issues regarding credit risk management emanating from the countries or concerning the countries will be referred to the team responsible for subsidiaries credit risk in the Head Office, which thus serves as the clearing house...'"
+  },
+  {
+    id: "q199", number: 199, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "Credit Risk Management at Head Office is responsible for setting overall policies on all issues relating to credit risk management in every country where Access Bank is represented.",
+    options: { A: "True", B: "False", C: "Not in all cases" },
+    pdfAnswer: "A", confirmedAnswer: "A", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 2.6 (p. 17): 'Credit Risk Management at the Head Office is responsible for setting overall policies on all issues relating to credit risk management.'"
+  },
+  {
+    id: "q200", number: 200, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "The Bank’s representative offices/subsidiaries in other countries may institute their own independent credit risk management policies.",
+    options: { A: "Yes", B: "No", C: "It depends on circumstances" },
+    pdfAnswer: "A", confirmedAnswer: "A", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 2.6 (p. 17): 'The countries may also originate independent local policies i.e. policies for issues not specifically addressed in Head Office policies' (subject to Group CRM endorsement and MD approval)."
+  },
+  {
+    id: "q201", number: 201, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "Any local policy in any of the Bank’s representative offices which turns out to be at variance with Head office policies:",
+    options: {
+      A: "Must be expunged from the books",
+      B: "Will be considered to be null and void",
+      C: "Must be approved at the same level for the Head office policies",
+      D: "It depends"
+    },
+    pdfAnswer: "C", confirmedAnswer: "C", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 2.6 (p. 17): 'Any local policy that is at variance to Head Office policies must be approved at the same level for the Head Office policies.'"
+  },
+  {
+    id: "q202", number: 202, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "Under what circumstance will the country office be permitted to institute their own local credit risk policies?",
+    options: {
+      A: "For issues not specifically addressed in Head office policies",
+      B: "They may institute local policies adapted to their peculiarities",
+      C: "Where Head office delegates to them the development of certain policies",
+      D: "All of the above"
+    },
+    pdfAnswer: "D", confirmedAnswer: "D", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 2.6 (p. 17): all three circumstances (local peculiarities, delegated policies, and unaddressed issues) are explicitly permitted subject to required approvals."
+  },
+  {
+    id: "q203", number: 203, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "According to the CPG, such local policies of the country office would not be endorsed by Head office credit risk management, but must be approved by GDMD or GMD.",
+    options: { A: "True", B: "False", C: "It depends" },
+    pdfAnswer: "B", confirmedAnswer: "B", policyUpdated: false,
+    reason: "Confirmed False in July 2023 CPG Section 2.6 (p. 17): independent local policies MUST be endorsed by Credit Risk Management, Group Office (Head Office) and approved by the MD (in addition to country Head of CRM & country MD)."
+  },
+  {
+    id: "q204", number: 204, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "Whose responsibility is it to ensure that the provisions of the CPG remain relevant and adequate?",
+    options: {
+      A: "The Board of directors",
+      B: "Executive management",
+      C: "Management credit committee",
+      D: "Head, credit risk group",
+      E: "All personnel who are involved in the credit process"
+    },
+    pdfAnswer: "E", confirmedAnswer: "E", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 2.8 (p. 18): 'All Access Bank personnel who are involved in the credit process and apply these guidelines on a continual basis shall be responsible for ensuring that the provisions remain relevant and adequate...'"
+  },
+  {
+    id: "q205", number: 205, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "An approval may be given by a designee other than the primary authority for such approval.",
+    options: { A: "True", B: "False", C: "It is possible" },
+    pdfAnswer: "A", confirmedAnswer: "A", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 2.8.1 (p. 18): an approval may be given by a designee other than the primary authority, provided the designation is in writing."
+  },
+  {
+    id: "q206", number: 206, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "Where authority to approve is delegated, such designation can be [oral/merely optional] in writing.",
+    options: { A: "True", B: "False", C: "It depends" },
+    pdfAnswer: "B", confirmedAnswer: "B", policyUpdated: false,
+    reason: "Confirmed False in July 2023 CPG Section 2.8.1 (p. 18): 'the designation MUST be in writing and must state the terms of the designation e.g. the period covered, any restrictions on the powers of the designee etc.' (Note: the test PDF has a phrasing typo 'can be writing', meaning it is NOT optional—it must be written)."
+  },
+  {
+    id: "q207", number: 207, section: "6. Policy Governance, Risk Philosophy & Limits",
+    question: "Examples of credit products that shall qualify as term loans include the following except:",
+    options: {
+      A: "Equipment financing",
+      B: "Raw material financing",
+      C: "Asset replacement",
+      D: "New technology capital loan"
+    },
+    pdfAnswer: "B", confirmedAnswer: "B", policyUpdated: false,
+    reason: "Confirmed in July 2023 CPG Section 3.6.1 (p. 28): Term loans cover Equipment Financing, New Technology Capital Loan, Asset Replacement, Personal Loan, and Mortgage Facilities; raw material financing is a short-term/working capital need."
+  }
 ];
